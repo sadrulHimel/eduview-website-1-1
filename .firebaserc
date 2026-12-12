@@ -1,5 +1,10 @@
 {
   "projects": {
-    "default": "eduview-diary"
-  }
+    "default": "eduview-website",
+    "eduview website": "eduview-website",
+    "diary": "eduview-diary",
+    "website": "eduview-website"
+  },
+  "targets": {},
+  "etags": {}
 }
