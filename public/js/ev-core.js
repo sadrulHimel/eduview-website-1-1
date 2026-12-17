@@ -26,8 +26,8 @@ const D = (n, id) => doc(db, PREFIX + n, id);
 export const ROLES = {
   super:  { lvl: 4, en: 'Super Admin', bn: 'সুপার অ্যাডমিন', what: 'Everything, including adding and removing people' },
   admin:  { lvl: 3, en: 'Admin', bn: 'অ্যাডমিন', what: 'Edit and publish pages, make new pages, restore old versions, see the activity log' },
-  editor: { lvl: 2, en: 'Editor', bn: 'এডিটর', what: 'Edit and publish pages, notices, photos and the slideshow' },
-  poster: { lvl: 1, en: 'Teacher (notices & photos)', bn: 'শিক্ষক (নোটিশ ও ছবি)', what: 'Post notices and gallery photos only' }
+  editor: { lvl: 2, en: 'Editor', bn: 'এডিটর', what: 'Edit and publish pages, notices, photos and the slideshow, and approve what teachers send' },
+  poster: { lvl: 1, en: 'Teacher', bn: 'শিক্ষক', what: 'Send notices, gallery photos and slideshow photos — an Editor or Admin checks them before they go on the website' }
 };
 export const lvl = me => (me && me.active !== false && ROLES[me.role]) ? ROLES[me.role].lvl : 0;
 export const can = {
@@ -243,9 +243,9 @@ export async function listNotices(n = 100) {
   return s.docs.map(d => ({ id: d.id, ...d.data() }));
 }
 /* file: {kind:'link', url} or {kind:'media', id, type} or null */
-export async function addNotice({ title, date, file }) {
+export async function addNotice({ title, date, file }, author) {
   const u = auth.currentUser, dt = date || isoToday();
-  const r = await addDoc(C('notices'), { title, date: dt, sort: dt + '|' + new Date().toISOString(), file: file || null, at: serverTimestamp(), by: u.uid, name: (ME && ME.name) || u.email });
+  const r = await addDoc(C('notices'), { title, date: dt, sort: dt + '|' + new Date().toISOString(), file: file || null, at: serverTimestamp(), by: u.uid, name: author || (ME && ME.name) || u.email });
   await log('notice.add', title);
   return r.id;
 }
@@ -261,10 +261,42 @@ export async function listGallery(n = 200) {
   const s = await getDocs(query(C('gallery'), orderBy('at', 'desc'), limit(n)));
   return s.docs.map(d => ({ id: d.id, ...d.data() }));
 }
-export async function addPhoto({ src, caption }) {
+export async function addPhoto({ src, caption }, author) {
   const u = auth.currentUser;
   if (src.startsWith('data:') && bytesOf(src) > MAX_DOC) throw new Error('Photo too big');
-  await addDoc(C('gallery'), { src, caption: caption || '', at: serverTimestamp(), by: u.uid, name: (ME && ME.name) || u.email });
+  await addDoc(C('gallery'), { src, caption: caption || '', at: serverTimestamp(), by: u.uid, name: author || (ME && ME.name) || u.email });
+}
+
+/* ---------- review: what teachers send waits here until an Editor or Admin approves it ----------
+   type 'notice' → data {title,date,file} · 'photo' → data {src,caption} · 'slide' → data {img,eb} */
+export async function submit(type, data, note) {
+  const u = auth.currentUser;
+  await addDoc(C('pending'), { type, data, status: 'pending', reason: '', at: serverTimestamp(), by: u.uid, name: (ME && ME.name) || u.email });
+  await log('review.send', note || type);
+}
+const byTime = (a, b) => (b.at?.seconds || 0) - (a.at?.seconds || 0);
+export async function listMine() {   // a teacher's own items (waiting or not approved)
+  const s = await getDocs(query(C('pending'), where('by', '==', auth.currentUser.uid)));
+  return s.docs.map(d => ({ id: d.id, ...d.data() })).sort(byTime);
+}
+export async function listPending() {  // for Editors and Admins
+  const s = await getDocs(query(C('pending'), where('status', '==', 'pending')));
+  return s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => -byTime(a, b));
+}
+export async function withdraw(p) { await deleteDoc(D('pending', p.id)); }
+/* approve: put it on the website, then remove it from the waiting list.
+   For a slideshow photo, `base` is the homepage as it is now (used if the homepage was never published). */
+export async function approve(p, base) {
+  const d = p.data || {};
+  if (p.type === 'notice') await addNotice({ title: d.title, date: d.date, file: d.file || null }, p.name);
+  else if (p.type === 'photo') await addPhoto({ src: d.src, caption: d.caption }, p.name);
+  else if (p.type === 'slide') await changeLiveAndDraft('home', m => { if (!Array.isArray(m.slides) || !m.slides.length) m.slides = JSON.parse(JSON.stringify(base.slides || [])); m.slides.push({ img: d.img, eb: d.eb || 'NASCD', t: '', p: '', b: [] }); }, base, 'slides.change', 'Approved slideshow photo from ' + p.name);
+  await deleteDoc(D('pending', p.id));
+  await log('review.approve', `${p.type} from ${p.name}: ${d.title || d.caption || d.eb || ''}`);
+}
+export async function reject(p, reason) {
+  await updateDoc(D('pending', p.id), { status: 'rejected', reason: String(reason || '').slice(0, 300) });
+  await log('review.reject', `${p.type} from ${p.name}${reason ? ' — ' + reason : ''}`);
 }
 export async function removePhoto(p) { await deleteDoc(D('gallery', p.id)); await log('photo.remove', p.caption || 'photo'); }
 

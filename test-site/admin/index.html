@@ -101,7 +101,8 @@ td select{border:1.5px solid var(--li);border-radius:9px;padding:6px 8px;backgro
       <h2 id="hello">Welcome</h2>
       <p class="sub">You are <span class="badge" id="myRole"></span> · <span class="what" id="myWhat"></span></p>
       <div class="tiles">
-        <a class="tile" href="post.html" data-need="1"><i style="background:#fff1ec;color:#ef6f4f">✉</i><b>Post notices &amp; photos</b><span>The simple page — works well on a phone. Notices, gallery photos and the slideshow.</span></a>
+        <a class="tile" href="post.html" data-need="1"><i style="background:#fff1ec;color:#ef6f4f">✉</i><b>Post notices &amp; photos</b><span id="postWhat">The simple page — works well on a phone. Notices, gallery photos and the slideshow.</span></a>
+        <a class="tile" href="post.html#review" data-need="2"><i style="background:#fdf3dc;color:#b7791f">✓</i><b>Review <span class="badge" id="revN" hidden></span></b><span id="revWhat">Notices and photos that teachers sent. Approve them to put them on the website.</span></a>
         <a class="tile" href="editor.html" data-need="2"><i style="background:#efedff;color:#5b4cf0">✎</i><b>Edit the website</b><span>Click any text or photo on any page to change it. Make new pages.</span></a>
         <button class="tile" data-go="people" data-need="3"><i style="background:#e7f6f3;color:#2a9d8f">👥</i><b>People</b><span>Teachers and staff who can log in, and what each may do.</span></button>
         <button class="tile" data-go="log" data-need="3"><i style="background:#fdf6e3;color:#c9a23c">🕑</i><b>Activity</b><span>Who changed what, and when.</span></button>
@@ -170,6 +171,8 @@ async function start() {
   $('#hello').textContent = 'Hello, ' + me.name;
   $('#myRole').textContent = r.en; $('#myWhat').textContent = r.what;
   $$('[data-need]').forEach(t => t.hidden = EV.lvl(me) < +t.dataset.need);
+  if (!EV.can.edit(me)) $('#postWhat').textContent = 'Send notices, gallery photos and slideshow photos. An Editor or Admin checks them before they go on the website.';
+  else EV.listPending().then(l => { if (l.length) { $('#revN').hidden = false; $('#revN').textContent = l.length + ' waiting'; } else $('#revWhat').textContent = 'Nothing waiting right now. Notices and photos from teachers appear here.'; }).catch(() => {});
   $('#addBox').hidden = !EV.can.users(me);
   $('#peopleSub').textContent = EV.can.users(me) ? 'Everyone who can log in to change the website.' : 'Everyone who can log in. Only the Super Admin can add people or change roles.';
   show('#vHome');
@@ -256,7 +259,7 @@ $('#bAdd').onclick = async () => {
 };
 
 /* ---------- log ---------- */
-const WHAT = { 'setup': 'Setup', 'page.publish': 'Published a page', 'page.delete': 'Deleted a page', 'page.new': 'Made a new page', 'page.restore': 'Restored an old version', 'notice.add': 'Posted a notice', 'notice.change': 'Changed a notice', 'notice.remove': 'Removed a notice', 'photo.add': 'Added photos', 'photo.remove': 'Removed a photo', 'slides.change': 'Changed the slideshow', 'user.add': 'Added a person', 'user.change': 'Changed a person' };
+const WHAT = { 'review.send': 'Sent for review', 'review.approve': 'Approved', 'review.reject': 'Did not approve', 'setup': 'Setup', 'page.publish': 'Published a page', 'page.delete': 'Deleted a page', 'page.new': 'Made a new page', 'page.restore': 'Restored an old version', 'notice.add': 'Posted a notice', 'notice.change': 'Changed a notice', 'notice.remove': 'Removed a notice', 'photo.add': 'Added photos', 'photo.remove': 'Removed a photo', 'slides.change': 'Changed the slideshow', 'user.add': 'Added a person', 'user.change': 'Changed a person' };
 async function loadLog() {
   $('#logT').innerHTML = '<tr><td colspan="3" style="color:var(--mu)">Loading…</td></tr>';
   try {

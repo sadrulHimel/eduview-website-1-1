@@ -37,10 +37,17 @@ service cloud.firestore {
       allow create: if kind(c) == 'media' && lvl(c) >= 1 && mine() && request.resource.data.data is string && request.resource.data.data.size() < 1000000;
       allow delete: if kind(c) == 'media' && lvl(c) >= 3;
 
-      // notices and gallery photos: teachers add and change their own; editors change any
-      allow create: if kind(c) in ['notices', 'gallery'] && lvl(c) >= 1 && mine();
-      allow update: if kind(c) in ['notices', 'gallery'] && (lvl(c) >= 2 || (lvl(c) >= 1 && resource.data.by == request.auth.uid && request.resource.data.by == request.auth.uid));
-      allow delete: if kind(c) in ['notices', 'gallery'] && (lvl(c) >= 2 || (lvl(c) >= 1 && resource.data.by == request.auth.uid));
+      // notices and gallery photos: editors and admins put them on the website.
+      // Teachers send theirs to "pending" for review instead.
+      allow create: if kind(c) in ['notices', 'gallery'] && lvl(c) >= 2;
+      allow update: if kind(c) in ['notices', 'gallery'] && lvl(c) >= 2;
+      allow delete: if kind(c) in ['notices', 'gallery'] && lvl(c) >= 2;
+
+      // waiting for review: teachers send and see their own; editors and admins see all, approve or reject
+      allow create: if kind(c) == 'pending' && lvl(c) >= 1 && mine() && request.resource.data.status == 'pending';
+      allow read:   if kind(c) == 'pending' && (lvl(c) >= 2 || (lvl(c) >= 1 && resource.data.by == request.auth.uid));
+      allow update: if kind(c) == 'pending' && lvl(c) >= 2;
+      allow delete: if kind(c) == 'pending' && (lvl(c) >= 2 || (lvl(c) >= 1 && resource.data.by == request.auth.uid));
 
       // activity log: staff add their own lines; admins read; nobody edits or deletes
       allow create: if kind(c) == 'log' && lvl(c) >= 1 && request.resource.data.uid == request.auth.uid;
