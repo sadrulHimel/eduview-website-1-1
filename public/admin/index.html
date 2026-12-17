@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="robots" content="noindex"/>
+<title>Website admin · NASCD</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{--ac:#0b4d63;--ac2:#e3f0f3;--co:#ef6f4f;--ink:#152027;--mu:#64748b;--li:#e5e8ee;--bg:#f3f5f8;--ok:#16a34a;--red:#e5484d;--pu:#5b4cf0}
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;min-height:100vh}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px 80px}
+.top{background:var(--ac);color:#fff;padding:20px 0 70px;border-radius:0 0 30px 30px}
+.top .wrap{padding-bottom:0;display:flex;align-items:center;gap:14px}
+.logo{width:44px;height:44px;border-radius:13px;background:rgba(255,255,255,.15);display:grid;place-items:center;font-weight:800;font-size:18px}
+.top h1{font-size:19px;line-height:1.2}.top small{opacity:.75;font-size:13px}
+.top .r{margin-left:auto;display:flex;gap:8px;align-items:center}
+.pill{background:rgba(255,255,255,.15);color:#fff;padding:8px 14px;border-radius:20px;font-weight:700;font-size:13px;text-decoration:none}
+.pill:hover{background:rgba(255,255,255,.25)}
+.card{background:#fff;border-radius:20px;padding:22px;box-shadow:0 2px 12px rgba(16,24,40,.06);margin-top:-48px}
+.card+.card{margin-top:14px}
+h2{font-size:20px;margin-bottom:4px;letter-spacing:-.01em}
+.sub{color:var(--mu);margin-bottom:16px;line-height:1.5}
+label.f{display:block;font-weight:700;font-size:13.5px;margin:14px 0 6px}
+.in{width:100%;border:1.5px solid var(--li);border-radius:12px;padding:12px 14px;background:#fff;outline:none;font-size:15.5px}
+.in:focus{border-color:var(--ac);box-shadow:0 0 0 4px var(--ac2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:13px;font-weight:800;background:var(--co);color:#fff;text-decoration:none}
+.btn.full{width:100%;margin-top:18px;padding:14px}
+.btn.gr{background:var(--ac)}.btn.gh{background:var(--bg);color:var(--ink)}.btn.sm{padding:8px 13px;font-size:13px;border-radius:10px}
+.btn:disabled{opacity:.5;cursor:default}
+.link{color:var(--ac);font-weight:700;font-size:13.5px;margin-top:12px;display:inline-block}
+.err{color:var(--red);font-weight:600;font-size:14px;margin-top:10px;min-height:1em}
+.ok{color:var(--ok)}
+.login{max-width:430px;margin:-48px auto 0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.tile{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:18px;border:1.5px solid var(--li);background:#fff;text-decoration:none;text-align:left;transition:all .15s}
+.tile:hover{border-color:var(--ac);transform:translateY(-2px);box-shadow:0 8px 22px rgba(11,77,99,.12)}
+.tile i{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-style:normal;font-size:21px;margin-bottom:4px}
+.tile b{font-size:16px}.tile span{color:var(--mu);font-size:13px;line-height:1.4}
+.badge{display:inline-block;background:var(--ac2);color:var(--ac);font-weight:800;font-size:12px;padding:3px 9px;border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--mu);font-size:12px;text-transform:uppercase;letter-spacing:.05em;padding:8px 6px;border-bottom:1px solid var(--li)}
+td{padding:10px 6px;border-bottom:1px solid var(--li);vertical-align:middle}
+td small{color:var(--mu);display:block}
+td select{border:1.5px solid var(--li);border-radius:9px;padding:6px 8px;background:#fff}
+.off td{opacity:.5}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row>div{flex:1;min-width:180px}
+.note{background:#fff8e6;border-left:4px solid #e9c46a;border-radius:10px;padding:12px 14px;font-size:13.5px;line-height:1.5;margin-top:14px}
+.tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+.tabs button{padding:8px 14px;border-radius:10px;font-weight:700;color:var(--mu);background:var(--bg)}
+.tabs button.on{background:var(--ac);color:#fff}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:#152027;color:#fff;padding:13px 18px;border-radius:14px;font-weight:700;transition:all .25s;z-index:20;pointer-events:none;max-width:92vw}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.what{font-size:13px;color:var(--mu)}
+@media(max-width:640px){.hide-s{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="logo">E</div>
+  <div><h1>NASCD website</h1><small id="who">Admin area</small></div>
+  <div class="r"><a class="pill" href="/" target="_blank">See website ↗</a><button class="pill" id="out" hidden>Log out</button></div>
+</div></header>
+
+<main class="wrap">
+  <p id="loading" class="card" style="text-align:center;color:var(--mu)">Loading…</p>
+
+  <!-- LOGIN -->
+  <section id="vLogin" class="card login" hidden>
+    <h2>Log in</h2>
+    <p class="sub">For NASCD teachers and office staff.</p>
+    <form id="fLogin">
+      <label class="f" for="em">Email</label><input class="in" id="em" type="email" autocomplete="username" required/>
+      <label class="f" for="pw">Password</label><input class="in" id="pw" type="password" autocomplete="current-password" required/>
+      <button class="btn full gr" id="bLogin">Log in</button>
+      <p class="err" id="lErr"></p>
+    </form>
+    <button class="link" id="forgot">Forgot your password?</button>
+  </section>
+
+  <!-- NO ACCESS / FIRST SETUP -->
+  <section id="vNone" class="card login" hidden>
+    <h2>No access yet</h2>
+    <p class="sub">You are logged in as <b id="noneEm"></b>, but you have not been given a role on the website. Please ask the Super Admin to add you.</p>
+    <button class="btn gh" id="out2">Log out</button>
+  </section>
+  <section id="vSetup" class="card login" hidden>
+    <h2>First-time setup</h2>
+    <p class="sub">No one manages this website yet. You can become its <b>Super Admin</b> — the person who adds teachers and decides what each person may do. This can only be done once.</p>
+    <label class="f" for="myName">Your name (shown to others)</label><input class="in" id="myName" placeholder="e.g. Sadrul Alam Himel"/>
+    <button class="btn full gr" id="bClaim">Make me the Super Admin</button>
+    <p class="err" id="sErr"></p>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="vHome" hidden>
+    <div class="card">
+      <h2 id="hello">Welcome</h2>
+      <p class="sub">You are <span class="badge" id="myRole"></span> · <span class="what" id="myWhat"></span></p>
+      <div class="tiles">
+        <a class="tile" href="post.html" data-need="1"><i style="background:#fff1ec;color:#ef6f4f">✉</i><b>Post notices &amp; photos</b><span>The simple page — works well on a phone. Notices, gallery photos and the slideshow.</span></a>
+        <a class="tile" href="editor.html" data-need="2"><i style="background:#efedff;color:#5b4cf0">✎</i><b>Edit the website</b><span>Click any text or photo on any page to change it. Make new pages.</span></a>
+        <button class="tile" data-go="people" data-need="3"><i style="background:#e7f6f3;color:#2a9d8f">👥</i><b>People</b><span>Teachers and staff who can log in, and what each may do.</span></button>
+        <button class="tile" data-go="log" data-need="3"><i style="background:#fdf6e3;color:#c9a23c">🕑</i><b>Activity</b><span>Who changed what, and when.</span></button>
+        <button class="tile" data-go="me" data-need="1"><i style="background:#e8eefb;color:#3b63c4">🔑</i><b>My password</b><span>Change the password you log in with.</span></button>
+      </div>
+    </div>
+
+    <!-- PEOPLE -->
+    <div class="card" id="pPeople" hidden>
+      <h2>People</h2>
+      <p class="sub" id="peopleSub">Everyone who can log in to change the website.</p>
+      <div id="addBox">
+        <div class="row">
+          <div><label class="f">Name</label><input class="in" id="nName" placeholder="e.g. Mr. Karim"/></div>
+          <div><label class="f">Email</label><input class="in" id="nEm" type="email" placeholder="name@example.com"/></div>
+        </div>
+        <div class="row">
+          <div><label class="f">What can they do?</label><select class="in" id="nRole"></select></div>
+          <div><label class="f">Starting password</label><input class="in" id="nPw" autocomplete="new-password"/></div>
+          <div style="flex:0 0 auto"><button class="btn gr" id="bAdd">Add person</button></div>
+        </div>
+        <p class="what" id="roleWhat" style="margin-top:8px"></p>
+        <p class="err" id="aErr"></p>
+        <div class="note">Give the person their email and the starting password yourself (in person or by phone). They can change it after logging in, under “My password”.</div>
+      </div>
+      <div style="overflow:auto;margin-top:18px"><table><thead><tr><th>Person</th><th>Can do</th><th class="hide-s">Status</th><th></th></tr></thead><tbody id="ppl"></tbody></table></div>
+    </div>
+
+    <!-- LOG -->
+    <div class="card" id="pLog" hidden>
+      <h2>Activity</h2>
+      <p class="sub">The latest 150 changes.</p>
+      <div style="overflow:auto"><table><thead><tr><th>When</th><th>Who</th><th>What</th></tr></thead><tbody id="logT"></tbody></table></div>
+    </div>
+
+    <!-- ME -->
+    <div class="card" id="pMe" hidden>
+      <h2>My password</h2>
+      <form id="fPw" style="max-width:420px">
+        <label class="f">Current password</label><input class="in" id="pOld" type="password" autocomplete="current-password" required/>
+        <label class="f">New password (at least 8 characters)</label><input class="in" id="pNew" type="password" autocomplete="new-password" minlength="8" required/>
+        <button class="btn gr" style="margin-top:16px">Change password</button>
+        <p class="err" id="pErr"></p>
+      </form>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import * as EV from '/js/ev-core.js';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let tt; const toast = m => { $('#toast').textContent = m; $('#toast').classList.add('show'); clearTimeout(tt); tt = setTimeout(() => $('#toast').classList.remove('show'), 2800); };
+const show = id => { ['#loading', '#vLogin', '#vNone', '#vSetup', '#vHome'].forEach(x => $(x).hidden = x !== id); };
+let ME = null, USER = null;
+
+async function start() {
+  const { user, me } = await EV.whoAmI(); USER = user; ME = me;
+  $('#out').hidden = !user;
+  if (!user) return show('#vLogin');
+  if (!me) { if (!(await EV.ownerExists())) { $('#myName').value = user.displayName || ''; return show('#vSetup'); } $('#noneEm').textContent = user.email; return show('#vNone'); }
+  if (!EV.lvl(me)) { $('#noneEm').textContent = user.email; return show('#vNone'); }
+  const r = EV.ROLES[me.role];
+  $('#who').textContent = me.name + ' · ' + r.en;
+  $('#hello').textContent = 'Hello, ' + me.name;
+  $('#myRole').textContent = r.en; $('#myWhat').textContent = r.what;
+  $$('[data-need]').forEach(t => t.hidden = EV.lvl(me) < +t.dataset.need);
+  $('#addBox').hidden = !EV.can.users(me);
+  $('#peopleSub').textContent = EV.can.users(me) ? 'Everyone who can log in to change the website.' : 'Everyone who can log in. Only the Super Admin can add people or change roles.';
+  show('#vHome');
+  const go = location.hash.slice(1); if (go) openPanel(go);
+}
+
+/* ---------- login ---------- */
+$('#fLogin').onsubmit = async e => {
+  e.preventDefault(); $('#lErr').textContent = ''; $('#bLogin').disabled = true;
+  try { await EV.login($('#em').value, $('#pw').value); location.reload(); }
+  catch (er) { $('#lErr').textContent = EV.niceError(er); $('#bLogin').disabled = false; }
+};
+$('#forgot').onclick = async () => {
+  const em = $('#em').value.trim(); if (!em) { $('#lErr').textContent = 'Type your email above first, then press “Forgot your password?” again.'; return $('#em').focus(); }
+  try { await EV.resetPassword(em); $('#lErr').innerHTML = '<span class="ok">If this email has an account, a link to make a new password has been sent to it. Check the spam folder too.</span>'; }
+  catch (er) { $('#lErr').textContent = EV.niceError(er); }
+};
+const out = async () => { await EV.logout(); location.href = '/admin/'; };
+$('#out').onclick = out; $('#out2').onclick = out;
+
+/* ---------- first-time setup ---------- */
+$('#bClaim').onclick = async () => {
+  const name = $('#myName').value.trim(); if (!name) return $('#myName').focus();
+  $('#bClaim').disabled = true; $('#sErr').textContent = '';
+  try {
+    await EV.claimOwner(name);
+    await EV.whoAmI();
+    // copy today's notices and gallery photos from the homepage, so nothing disappears
+    const d = new DOMParser().parseFromString(await (await fetch('/index.html?raw')).text(), 'text/html');
+    const MON = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 }, now = new Date();
+    const notices = [...d.querySelectorAll('.tl li')].map(li => { const [dd, mm] = (li.querySelector('time')?.textContent || '').trim().split(/\s+/); const m = MON[mm] ?? now.getMonth(); const y = m > now.getMonth() ? now.getFullYear() - 1 : now.getFullYear();
+      return { title: li.querySelector('p')?.textContent.trim() || 'Notice', date: `${y}-${String(m + 1).padStart(2, '0')}-${String(+dd || 1).padStart(2, '0')}` }; });
+    const photos = [...d.querySelectorAll('.gal .tile')].map(f => ({ src: f.querySelector('img')?.getAttribute('src') || '', caption: f.querySelector('figcaption')?.textContent.trim() || '' })).filter(p => p.src);
+    await EV.seedIfEmpty(notices, photos);
+    toast('You are now the Super Admin.'); setTimeout(() => location.reload(), 900);
+  } catch (er) { $('#sErr').textContent = EV.niceError(er); $('#bClaim').disabled = false; }
+};
+
+/* ---------- panels ---------- */
+function openPanel(p) {
+  $('#pPeople').hidden = p !== 'people'; $('#pLog').hidden = p !== 'log'; $('#pMe').hidden = p !== 'me';
+  if (p === 'people') loadPeople(); if (p === 'log') loadLog();
+  const el = { people: '#pPeople', log: '#pLog', me: '#pMe' }[p]; if (el && !$(el).hidden) $(el).scrollIntoView({ behavior: 'smooth', block: 'start' });
+  history.replaceState(null, '', '#' + p);
+}
+$$('[data-go]').forEach(b => b.onclick = () => openPanel(b.dataset.go));
+
+/* ---------- people ---------- */
+const roleOpts = sel => Object.entries(EV.ROLES).map(([k, r]) => `<option value="${k}"${k === sel ? ' selected' : ''}>${r.en}</option>`).join('');
+$('#nRole').innerHTML = roleOpts('poster');
+const showWhat = () => $('#roleWhat').textContent = EV.ROLES[$('#nRole').value].what + '.';
+$('#nRole').onchange = showWhat; showWhat();
+const genPw = () => { const w = 'abcdefghjkmnpqrstuvwxyz', d = '23456789'; let s = ''; for (let i = 0; i < 6; i++) s += w[Math.floor(Math.random() * w.length)]; return s[0].toUpperCase() + s.slice(1) + '-' + d[Math.floor(Math.random() * 8)] + d[Math.floor(Math.random() * 8)] + d[Math.floor(Math.random() * 8)]; };
+$('#nPw').value = genPw();
+async function loadPeople() {
+  $('#ppl').innerHTML = '<tr><td colspan="4" style="color:var(--mu)">Loading…</td></tr>';
+  try {
+    const list = await EV.listUsers(), canEdit = EV.can.users(ME);
+    $('#ppl').innerHTML = list.map(u => {
+      const self = u.uid === USER.uid, act = u.active !== false;
+      return `<tr class="${act ? '' : 'off'}" data-u="${u.uid}"><td><b>${esc(u.name)}</b>${self ? ' <span class="badge">You</span>' : ''}<small>${esc(u.email)}</small></td>
+      <td>${canEdit && !self ? `<select data-role>${roleOpts(u.role)}</select>` : esc(EV.ROLES[u.role]?.en || u.role)}</td>
+      <td class="hide-s">${act ? 'Active' : 'Turned off'}</td>
+      <td style="white-space:nowrap;text-align:right">${canEdit && !self ? `<button class="btn sm gh" data-reset>Reset password</button> <button class="btn sm gh" data-act>${act ? 'Turn off' : 'Turn on'}</button>` : ''}</td></tr>`;
+    }).join('');
+    $$('#ppl [data-role]').forEach(s => s.onchange = async () => { const tr = s.closest('tr'), u = list.find(x => x.uid === tr.dataset.u);
+      try { await EV.updateUser(u.uid, { role: s.value }, `${u.name}: ${EV.ROLES[u.role]?.en} → ${EV.ROLES[s.value].en}`); toast(`${u.name} is now ${EV.ROLES[s.value].en}`); } catch (er) { toast(EV.niceError(er)); loadPeople(); } });
+    $$('#ppl [data-act]').forEach(b => b.onclick = async () => { const u = list.find(x => x.uid === b.closest('tr').dataset.u), act = u.active !== false;
+      if (act && !confirm(`Turn off ${u.name}? They will not be able to change the website until you turn them on again.`)) return;
+      try { await EV.updateUser(u.uid, { active: !act }, `${u.name} ${act ? 'turned off' : 'turned on'}`); toast(act ? 'Turned off' : 'Turned on'); loadPeople(); } catch (er) { toast(EV.niceError(er)); } });
+    $$('#ppl [data-reset]').forEach(b => b.onclick = async () => { const u = list.find(x => x.uid === b.closest('tr').dataset.u);
+      try { await EV.resetPassword(u.email); toast(`A “new password” email was sent to ${u.email}`); } catch (er) { toast(EV.niceError(er)); } });
+  } catch (er) { $('#ppl').innerHTML = `<tr><td colspan="4" class="err">${esc(EV.niceError(er))}</td></tr>`; }
+}
+$('#bAdd').onclick = async () => {
+  const name = $('#nName').value.trim(), email = $('#nEm').value.trim(), role = $('#nRole').value, password = $('#nPw').value;
+  $('#aErr').textContent = '';
+  if (!name) return $('#nName').focus(); if (!email) return $('#nEm').focus();
+  if (password.length < 8) { $('#aErr').textContent = 'The starting password must be at least 8 characters.'; return; }
+  $('#bAdd').disabled = true;
+  try { await EV.addUser({ name, email, role, password }); toast(`${name} added. Tell them their email and starting password.`); $('#nName').value = $('#nEm').value = ''; $('#nPw').value = genPw(); loadPeople(); }
+  catch (er) { $('#aErr').textContent = EV.niceError(er); }
+  $('#bAdd').disabled = false;
+};
+
+/* ---------- log ---------- */
+const WHAT = { 'setup': 'Setup', 'page.publish': 'Published a page', 'page.delete': 'Deleted a page', 'page.new': 'Made a new page', 'page.restore': 'Restored an old version', 'notice.add': 'Posted a notice', 'notice.change': 'Changed a notice', 'notice.remove': 'Removed a notice', 'photo.add': 'Added photos', 'photo.remove': 'Removed a photo', 'slides.change': 'Changed the slideshow', 'user.add': 'Added a person', 'user.change': 'Changed a person' };
+async function loadLog() {
+  $('#logT').innerHTML = '<tr><td colspan="3" style="color:var(--mu)">Loading…</td></tr>';
+  try {
+    const l = await EV.listLog();
+    $('#logT').innerHTML = l.map(x => `<tr><td style="white-space:nowrap">${x.at ? x.at.toDate().toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : '…'}</td><td>${esc(x.name)}</td><td><b>${esc(WHAT[x.action] || x.action)}</b><small>${esc(x.detail)}</small></td></tr>`).join('') || '<tr><td colspan="3" style="color:var(--mu)">Nothing yet.</td></tr>';
+  } catch (er) { $('#logT').innerHTML = `<tr><td colspan="3" class="err">${esc(EV.niceError(er))}</td></tr>`; }
+}
+
+/* ---------- my password ---------- */
+$('#fPw').onsubmit = async e => {
+  e.preventDefault(); $('#pErr').textContent = '';
+  try { await EV.changePassword($('#pOld').value, $('#pNew').value); $('#fPw').reset(); toast('Password changed.'); }
+  catch (er) { $('#pErr').textContent = EV.niceError(er); }
+};
+
+start();
+</script>
+</body>
+</html>

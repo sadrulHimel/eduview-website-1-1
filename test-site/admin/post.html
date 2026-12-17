@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>Post to the website · NASCD</title>
+<meta name="robots" content="noindex"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{--ac:#0b4d63;--ac2:#e3f0f3;--co:#ef6f4f;--ink:#152027;--mu:#64748b;--li:#e5e8ee;--bg:#f3f5f8;--ok:#16a34a;--red:#e5484d}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:'Plus Jakarta Sans','Hind Siliguri',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;min-height:100vh}
+body.bn{font-family:'Hind Siliguri','Plus Jakarta Sans',system-ui,sans-serif}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+svg{display:block;flex-shrink:0}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 120px}
+
+/* header */
+.top{background:var(--ac);color:#fff;padding:18px 0 64px;border-radius:0 0 28px 28px}
+.top .wrap{padding-bottom:0;display:flex;align-items:center;gap:12px}
+.av{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;font-weight:800;font-size:17px}
+.top h1{font-size:18px;line-height:1.2}.top small{opacity:.75;font-size:13px}
+.lang{margin-left:auto;display:flex;background:rgba(255,255,255,.14);border-radius:20px;padding:3px}
+.lang button{color:#fff;padding:5px 11px;border-radius:16px;font-size:13px;font-weight:700;opacity:.75}
+.lang button.on{background:#fff;color:var(--ac);opacity:1}
+
+/* three big choices */
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:-46px}
+.tab{background:#fff;border-radius:18px;padding:16px 8px 14px;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 4px 16px rgba(16,24,40,.08);border:2px solid transparent;font-weight:700;font-size:15px;transition:all .15s}
+.tab i{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-style:normal}
+.tab span{font-size:12px;font-weight:600;color:var(--mu);margin-top:-5px}
+.tab.on{border-color:var(--ac);box-shadow:0 6px 20px rgba(11,77,99,.18)}
+
+h2{font-size:20px;margin:26px 2px 4px;letter-spacing:-.01em}
+.sub{color:var(--mu);font-size:14px;margin:0 2px 14px}
+
+/* big action button */
+.go{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--co);color:#fff;font-weight:800;font-size:17px;padding:17px;border-radius:16px;box-shadow:0 6px 18px rgba(239,111,79,.35)}
+.go:active{transform:scale(.98)}
+.go.gr{background:var(--ac);box-shadow:0 6px 18px rgba(11,77,99,.3)}
+
+/* form card */
+.card{background:#fff;border-radius:18px;padding:18px;box-shadow:0 2px 10px rgba(16,24,40,.05);margin-bottom:12px}
+label.f{display:block;font-weight:700;font-size:14px;margin:16px 0 7px}label.f:first-child{margin-top:0}
+label.f em{font-style:normal;font-weight:500;color:var(--mu)}
+.in{width:100%;border:1.5px solid var(--li);border-radius:12px;padding:13px 14px;background:#fff;outline:none;font-size:16px}
+.in:focus{border-color:var(--ac);box-shadow:0 0 0 4px var(--ac2)}
+textarea.in{min-height:84px;resize:vertical}
+.pick{display:flex;align-items:center;justify-content:center;gap:10px;border:2px dashed #c6cfda;border-radius:14px;padding:18px;color:var(--ac);font-weight:700;background:#fafcfd;cursor:pointer;text-align:center}
+.pick input{display:none}
+.pick.has{border-style:solid;border-color:var(--ok);color:var(--ok);background:#f0fdf4}
+.prev{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.prev img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+.row2{display:flex;gap:10px;margin-top:18px}.row2 .go{flex:1}
+.ghost{flex:0 0 auto;padding:17px 20px;border-radius:16px;font-weight:700;background:var(--bg);color:var(--mu)}
+
+/* lists */
+.item{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:12px;margin-bottom:9px;box-shadow:0 1px 6px rgba(16,24,40,.05)}
+.date{width:54px;height:54px;border-radius:13px;background:var(--ac2);color:var(--ac);display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;line-height:1.05}
+.date b{font-size:19px}.date small{font-size:11.5px;font-weight:700;text-transform:uppercase}
+.item .t{flex:1;min-width:0;font-weight:600;font-size:15px;line-height:1.35}
+.item .t small{display:block;color:var(--mu);font-weight:500;font-size:12.5px;margin-top:2px}
+.new{background:#dcfce7;color:#15803d;font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px;margin-left:6px;vertical-align:2px}
+.ib{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:var(--mu);background:var(--bg)}
+.ib:hover{color:var(--red)}.ib.mv:hover{color:var(--ac)}
+.ib:disabled{opacity:.3}
+.thumb{width:76px;height:56px;border-radius:10px;object-fit:cover;flex-shrink:0}
+.item .by{display:block;color:var(--mu);font-weight:500;font-size:12px;margin-top:1px}
+.saving{opacity:.55;pointer-events:none}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.ph{position:relative;border-radius:14px;overflow:hidden;background:#dde3ea;aspect-ratio:1}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph span{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 6px;color:#fff;font-size:12px;font-weight:600;background:linear-gradient(transparent,rgba(0,0,0,.65));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph button{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center}
+.ph button:hover{background:var(--red)}
+.ph .on{position:absolute;top:7px;left:7px;background:#16a34a;color:#fff;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:6px}
+.empty{text-align:center;color:var(--mu);padding:26px}
+
+/* sheet & toast */
+.sheet{display:none}.sheet.open{display:block;animation:up .25s ease}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:#152027;color:#fff;padding:14px 18px;border-radius:14px;font-weight:700;display:flex;gap:10px;align-items:center;transition:all .25s;z-index:20;max-width:92vw;box-shadow:0 12px 30px rgba(0,0,0,.25);pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast i{width:26px;height:26px;border-radius:50%;background:var(--ok);display:grid;place-items:center;font-style:normal;flex-shrink:0}
+.foot{text-align:center;margin-top:26px}
+.foot a{color:var(--ac);font-weight:700;text-decoration:none;display:inline-flex;gap:8px;align-items:center;padding:12px 18px;border-radius:14px;background:#fff;box-shadow:0 1px 6px rgba(16,24,40,.06)}
+.confirm{position:fixed;inset:0;background:rgba(15,23,32,.45);display:none;align-items:flex-end;justify-content:center;z-index:30;padding:16px}
+.confirm.open{display:flex}
+.confirm .box{background:#fff;border-radius:22px;padding:22px;max-width:420px;width:100%;text-align:center;animation:up .2s ease}
+.confirm h3{font-size:18px;margin-bottom:6px}.confirm p{color:var(--mu);font-size:14px;margin-bottom:18px}
+.confirm .row2{margin-top:0}
+.confirm .del{background:var(--red);box-shadow:none}
+/* two-way switch */
+.seg2{display:flex;background:var(--bg);border-radius:12px;padding:4px;gap:4px;margin-bottom:10px}
+.seg2 button{flex:1;padding:10px 6px;border-radius:9px;font-weight:700;font-size:14px;color:var(--mu)}
+.seg2 button.on{background:#fff;color:var(--ac);box-shadow:0 1px 4px rgba(16,24,40,.12)}
+.note{font-size:13px;color:var(--mu);margin-top:7px;line-height:1.45}
+/* photo previews with size + crop */
+.pv{position:relative;border-radius:10px;overflow:hidden;cursor:pointer}
+.pv img{display:block}
+.pv small{position:absolute;left:5px;bottom:5px;background:rgba(0,0,0,.62);color:#fff;font-size:10.5px;font-weight:700;padding:2px 6px;border-radius:6px}
+.pv .cb{position:absolute;top:5px;right:5px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.94);color:var(--ac);display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.prev.one{grid-template-columns:1fr}.prev.one img{aspect-ratio:4/3}
+.sz{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:13px;font-weight:600;margin-top:8px;color:var(--ink)}
+.sz s{color:var(--mu)}.sz b{color:var(--ok)}
+.busy{text-align:center;color:var(--mu);font-size:14px;padding:14px;font-weight:600}
+/* cropper */
+.crop{position:fixed;inset:0;background:rgba(10,16,22,.72);z-index:40;display:none;align-items:center;justify-content:center;padding:12px}
+.crop.open{display:flex}
+.cbox{background:#fff;border-radius:22px;padding:18px;width:100%;max-width:560px;max-height:100%;overflow:auto;animation:up .2s ease}
+.chead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px}
+.chead b{font-size:18px}.chead span{font-size:12.5px;color:var(--mu);text-align:right}
+.cstage{position:relative;overflow:hidden;border-radius:12px;background:#111;touch-action:none;cursor:grab;user-select:none;margin:0 auto}
+.cstage:active{cursor:grabbing}
+.cstage img{position:absolute;max-width:none;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.cgrid{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 2px #fff;
+ background:linear-gradient(90deg,transparent calc(33.33% - 1px),rgba(255,255,255,.5) 0 calc(33.33% + 1px),transparent 0 calc(66.66% - 1px),rgba(255,255,255,.5) 0 calc(66.66% + 1px),transparent 0),
+ linear-gradient(0deg,transparent calc(33.33% - 1px),rgba(255,255,255,.5) 0 calc(33.33% + 1px),transparent 0 calc(66.66% - 1px),rgba(255,255,255,.5) 0 calc(66.66% + 1px),transparent 0)}
+.zrow{display:flex;align-items:center;gap:10px;margin-top:14px;color:var(--mu)}
+.zrow input{flex:1;accent-color:var(--ac);height:28px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(4,1fr)}.confirm{align-items:center}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="av" id="av">·</div>
+    <div><h1 id="hello">Hello</h1><small id="role">Loading…</small></div>
+    <div class="lang"><button class="on" data-l="en">EN</button><button data-l="bn">বাংলা</button></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="busy" id="wait" style="margin-top:-40px;color:#fff">Loading…</p>
+  <nav class="tabs" id="tabsNav" hidden>
+    <button class="tab on" data-v="notices"><i style="background:#fff1ec;color:#ef6f4f"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H5.2L4 17.2z"/><path d="M8 8h8M8 12h5"/></svg></i><b data-t="tNotices">Notices</b></button>
+    <button class="tab" data-v="gallery"><i style="background:#e7f6f3;color:#2a9d8f"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></i><b data-t="tGallery">Photos</b></button>
+    <button class="tab" data-v="slides" id="tabSlides"><i style="background:#e8eefb;color:#3b63c4"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg></i><b data-t="tSlides">Slideshow</b></button>
+  </nav>
+
+  <!-- ===== NOTICES ===== -->
+  <section class="view" id="v-notices">
+    <h2 data-t="nTitle">Notices</h2>
+    <p class="sub" data-t="nSub">The newest notice also shows in the red bar at the top of the website.</p>
+    <button class="go" data-open="nForm"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span data-t="nPost">Post a new notice</span></button>
+    <div class="sheet card" id="nForm" style="margin-top:12px">
+      <label class="f" data-t="nWhat">What is the notice about?</label>
+      <textarea class="in" id="nT" data-ph="nPh" placeholder="e.g. Winter vacation from 20 December"></textarea>
+      <label class="f"><span data-t="nDate">Date</span></label>
+      <input class="in" type="date" id="nD"/>
+      <label class="f"><span data-t="nFile">Attach the notice</span> <em data-t="opt">(optional)</em></label>
+      <div class="seg2" id="nMode"><button class="on" data-m="file" data-t="mFile">Upload a file</button><button data-m="link" data-t="mLink">Paste a link</button></div>
+      <label class="pick" id="nPick"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg><span data-t="nPickT">Choose a PDF or a photo of the notice</span><input type="file" id="nF" accept="application/pdf,image/*"/></label>
+      <div id="nLinkBox" hidden><input class="in" id="nU" type="url" inputmode="url" autocomplete="off" data-ph="nUPh" placeholder="https://drive.google.com/…"/><p class="note" data-t="nUHelp">Paste the link of the notice PDF (Google Drive, the school website…). Make sure anyone can open it.</p></div>
+      <div class="row2"><button class="ghost" data-close="nForm" data-t="cancel">Cancel</button><button class="go" id="nSave"><span data-t="nPublish">Post on website</span></button></div>
+    </div>
+    <div id="nList" style="margin-top:16px"></div>
+  </section>
+
+  <!-- ===== GALLERY ===== -->
+  <section class="view" id="v-gallery" hidden>
+    <h2 data-t="gTitle">Photo gallery</h2>
+    <p class="sub" data-t="gSub">The newest 8 photos show on the home page.</p>
+    <button class="go" data-open="gForm"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span data-t="gAdd">Add photos</span></button>
+    <div class="sheet card" id="gForm" style="margin-top:12px">
+      <label class="pick" id="gPick"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg><span data-t="gPickT">Choose photos (you can pick many)</span><input type="file" id="gF" accept="image/*" multiple/></label>
+      <div class="prev" id="gPrev"></div><p class="note" id="gHelp" data-t="gHelp" hidden>Tap a photo to crop it. Photos are made smaller and saved as WebP automatically.</p>
+      <label class="f"><span data-t="gCap">What are these photos of?</span></label>
+      <input class="in" id="gC" data-ph="gPh" placeholder="e.g. Annual Sports Day 2026"/>
+      <div class="row2"><button class="ghost" data-close="gForm" data-t="cancel">Cancel</button><button class="go" id="gSave"><span data-t="gPublish">Add to website</span></button></div>
+    </div>
+    <div class="grid" id="gList" style="margin-top:16px"></div>
+  </section>
+
+  <!-- ===== SLIDESHOW ===== -->
+  <section class="view" id="v-slides" hidden>
+    <h2 data-t="sTitle">Home page slideshow</h2>
+    <p class="sub" data-t="sSub">The big photos at the top of the website. They change every few seconds.</p>
+    <button class="go gr" data-open="sForm"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span data-t="sAdd">Add a slideshow photo</span></button>
+    <div class="sheet card" id="sForm" style="margin-top:12px">
+      <label class="pick" id="sPick"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg><span data-t="sPickT">Choose a wide photo</span><input type="file" id="sF" accept="image/*"/></label>
+      <div class="prev one" id="sPrev"></div>
+      <label class="f"><span data-t="sCap">Short caption</span> <em data-t="opt">(optional)</em></label>
+      <input class="in" id="sC" data-ph="sPh" placeholder="e.g. Science Fair 2026"/>
+      <div class="row2"><button class="ghost" data-close="sForm" data-t="cancel">Cancel</button><button class="go gr" id="sSave"><span data-t="sPublish">Add to slideshow</span></button></div>
+    </div>
+    <div id="sList" style="margin-top:16px"></div>
+  </section>
+
+  <div class="foot"><a href="/" target="_blank"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span data-t="see">See the website</span></a> <a href="/admin/"><span data-t="back">Admin home</span></a> <a href="#" id="out"><span data-t="out">Log out</span></a></div>
+</main>
+
+<div class="confirm" id="cf"><div class="box"><h3 id="cfH"></h3><p id="cfP"></p><div class="row2"><button class="ghost" id="cfNo" data-t="keep">Keep it</button><button class="go del" id="cfYes"><span data-t="remove">Remove</span></button></div></div></div>
+<div class="crop" id="crop"><div class="cbox">
+  <div class="chead"><b data-t="cTitle">Crop the photo</b><span id="cNote"></span></div>
+  <div class="seg2" id="cRatios"></div>
+  <div class="cstage" id="cStage"><img id="cImg" alt=""/><div class="cgrid"></div></div>
+  <div class="zrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11h6"/></svg><input type="range" id="cZoom" min="1" max="4" step="0.01" value="1" aria-label="Zoom"/><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11h6M11 8v6"/></svg></div>
+  <p class="note" data-t="cHelp" style="text-align:center">Drag the photo to move it. Use the slider to zoom.</p>
+  <div class="sz" id="cSize"></div>
+  <div class="row2"><button class="ghost" id="cNo" data-t="cancel">Cancel</button><button class="go gr" id="cOk"><span data-t="cUse">Use this photo</span></button></div>
+</div></div>
+<div class="toast" id="toast"><i>✓</i><span id="toastT"></span></div>
+<iframe id="base" src="/index.html?raw" hidden></iframe>
+
+<script>window.__EV_LIB = true;</script>
+<script type="module">
+/* =========================================================
+   Simple posting page — notices, gallery photos, slideshow.
+   Notices and photos go straight onto the website.
+   ========================================================= */
+import * as EV from '/js/ev-core.js';
+import { fmtDate } from '/js/ev-live.js';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const REG=['.topbar-in','.brand','.hero-l','.nstrip-in','.wrap','footer.foot','.drawer-foot'];
+
+/* ---------- words (English / Bangla) ---------- */
+const T={en:{hello:'Hello, Mr. Karim',role:'Notices, photos & slideshow',tNotices:'Notices',tGallery:'Photos',tSlides:'Slideshow',
+ nTitle:'Notices',nSub:'The newest notice also shows in the red bar at the top of the website.',nPost:'Post a new notice',nWhat:'What is the notice about?',nPh:'e.g. Winter vacation from 20 December',nDate:'Date',nFile:'Attach the notice',opt:'(optional)',nPickT:'Choose a PDF or a photo of the notice',nPublish:'Post on website',cancel:'Cancel',
+ gTitle:'Photo gallery',gSub:'The newest 8 photos show on the home page.',gAdd:'Add photos',gPickT:'Choose photos (you can pick many)',gCap:'What are these photos of?',gPh:'e.g. Annual Sports Day 2026',gPublish:'Add to website',
+ sTitle:'Home page slideshow',sSub:'The big photos at the top of the website. They change every few seconds.',sAdd:'Add a slideshow photo',sPickT:'Choose a wide photo',sCap:'Short caption',sPh:'e.g. Science Fair 2026',sPublish:'Add to slideshow',
+ see:'See the website',keep:'Keep it',remove:'Remove',newB:'NEW',onHome:'On home page',attached:'File attached',noFile:'No file',
+ posted:'Posted! It is on the website now.',added:'Added to the website.',removed:'Removed from the website.',moved:'Order changed.',
+ needT:'Please write what the notice is about.',needP:'Please choose a photo first.',chosen:n=>n+' chosen ✓',full:'Storage is full — please remove some old photos.',big:'This file is too big.',
+ delN:'Remove this notice?',delP:'Remove this photo?',delS:'Remove this slideshow photo?',delSub:'It will disappear from the website.',last:'The slideshow needs at least one photo.',first:'Shown first',up:'Move earlier',down:'Move later',
+ mFile:'Upload a file',mLink:'Paste a link',nUPh:'https://drive.google.com/…',nUHelp:'Paste the link of the notice PDF (Google Drive, the school website…). Make sure anyone can open it.',badLink:'The link must start with https://',linked:'Link added',
+ gHelp:'Tap a photo to crop it. Photos are made smaller and saved as WebP automatically.',cTitle:'Crop the photo',cHelp:'Drag the photo to move it. Use the slider to zoom.',cUse:'Use this photo',cLocked:'Slideshow photos are always 4:3',
+ cOrig:'Original',cSq:'Square',working:'Preparing photos…',recrop:'Crop again',
+ back:'Admin home',out:'Log out',saving:'Saving…',hello:n=>'Hello, '+n,by:n=>'by '+n,bigPdf:'This PDF is bigger than 700 KB. Upload it to Google Drive and use “Paste a link” instead.',err:'Could not save. Check the internet and try again.',fileSaved:'File attached',uploadedN:n=>n+' photos added to the website.',noRight:'Only editors can change the slideshow.'},
+bn:{hello:'স্বাগতম, করিম স্যার',role:'নোটিশ, ছবি ও স্লাইডশো',tNotices:'নোটিশ',tGallery:'ছবি',tSlides:'স্লাইডশো',
+ nTitle:'নোটিশ',nSub:'সবচেয়ে নতুন নোটিশটি ওয়েবসাইটের উপরের লাল লাইনেও দেখাবে।',nPost:'নতুন নোটিশ দিন',nWhat:'নোটিশটি কী বিষয়ে?',nPh:'যেমন: ২০ ডিসেম্বর থেকে শীতকালীন ছুটি',nDate:'তারিখ',nFile:'নোটিশের ফাইল যুক্ত করুন',opt:'(না দিলেও চলবে)',nPickT:'নোটিশের PDF বা ছবি বাছাই করুন',nPublish:'ওয়েবসাইটে দিন',cancel:'বাতিল',
+ gTitle:'ছবির গ্যালারি',gSub:'সবচেয়ে নতুন ৮টি ছবি হোম পেজে দেখাবে।',gAdd:'ছবি যোগ করুন',gPickT:'ছবি বাছাই করুন (একসাথে অনেকগুলো নেওয়া যায়)',gCap:'ছবিগুলো কিসের?',gPh:'যেমন: বার্ষিক ক্রীড়া প্রতিযোগিতা ২০২৬',gPublish:'ওয়েবসাইটে দিন',
+ sTitle:'হোম পেজের স্লাইডশো',sSub:'ওয়েবসাইটের উপরের বড় ছবিগুলো। কয়েক সেকেন্ড পরপর বদলায়।',sAdd:'স্লাইডশোতে ছবি যোগ করুন',sPickT:'একটি চওড়া ছবি বাছাই করুন',sCap:'ছোট ক্যাপশন',sPh:'যেমন: বিজ্ঞান মেলা ২০২৬',sPublish:'স্লাইডশোতে দিন',
+ see:'ওয়েবসাইট দেখুন',keep:'রেখে দিন',remove:'মুছে ফেলুন',newB:'নতুন',onHome:'হোম পেজে আছে',attached:'ফাইল যুক্ত আছে',noFile:'ফাইল নেই',
+ posted:'দেওয়া হয়েছে! এখন ওয়েবসাইটে দেখা যাচ্ছে।',added:'ওয়েবসাইটে যোগ হয়েছে।',removed:'ওয়েবসাইট থেকে মুছে ফেলা হয়েছে।',moved:'ক্রম বদলানো হয়েছে।',
+ needT:'নোটিশটি কী বিষয়ে লিখুন।',needP:'আগে একটি ছবি বাছাই করুন।',chosen:n=>n+'টি বাছাই হয়েছে ✓',full:'জায়গা শেষ — কিছু পুরোনো ছবি মুছে ফেলুন।',big:'ডেমোর জন্য ফাইলটি অনেক বড়। ১ MB-এর ছোট ছবি বা PDF দিন।',
+ delN:'নোটিশটি মুছে ফেলবেন?',delP:'ছবিটি মুছে ফেলবেন?',delS:'স্লাইডশোর ছবিটি মুছে ফেলবেন?',delSub:'এটি ওয়েবসাইট থেকে সরে যাবে।',last:'স্লাইডশোতে অন্তত একটি ছবি থাকতে হবে।',first:'প্রথমে দেখায়',up:'আগে আনুন',down:'পরে নিন',
+ mFile:'ফাইল আপলোড',mLink:'লিংক দিন',nUPh:'https://drive.google.com/…',nUHelp:'নোটিশের PDF-এর লিংক পেস্ট করুন (Google Drive, স্কুলের ওয়েবসাইট…)। লিংকটি যেন সবাই খুলতে পারে।',badLink:'লিংকটি https:// দিয়ে শুরু হতে হবে',linked:'লিংক যুক্ত আছে',
+ gHelp:'কোনো ছবি কাটতে (crop) চাইলে ছবিতে চাপ দিন। ছবি নিজে থেকেই ছোট হয়ে WebP হিসেবে সেভ হবে।',cTitle:'ছবি কাটুন',cHelp:'ছবি টেনে সরান। স্লাইডার দিয়ে বড়-ছোট করুন।',cUse:'এই ছবিটি নিন',cLocked:'স্লাইডশোর ছবি সবসময় ৪:৩ মাপের',
+ cOrig:'আসল',cSq:'বর্গ',working:'ছবি তৈরি হচ্ছে…',recrop:'আবার কাটুন',
+ back:'অ্যাডমিন হোম',out:'লগ আউট',saving:'সেভ হচ্ছে…',hello:n=>'স্বাগতম, '+n,by:n=>n+' দিয়েছেন',bigPdf:'PDF-টি ৭০০ KB-এর বেশি বড়। Google Drive-এ আপলোড করে “লিংক দিন” ব্যবহার করুন।',err:'সেভ করা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।',fileSaved:'ফাইল যুক্ত আছে',uploadedN:n=>n+'টি ছবি ওয়েবসাইটে যোগ হয়েছে।',noRight:'শুধু এডিটররা স্লাইডশো বদলাতে পারেন।'}};
+
+let lang=localStorage.getItem('nascd_lang')||'en',L=T[lang];
+function setLang(l){lang=l;L=T[l];localStorage.setItem('nascd_lang',l);document.body.classList.toggle('bn',l==='bn');document.documentElement.lang=l;
+  $$('[data-t]').forEach(e=>{const v=L[e.dataset.t];if(typeof v==='string')e.textContent=v});
+  $$('[data-ph]').forEach(e=>e.placeholder=L[e.dataset.ph]);$$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+  if(ME){$('#hello').textContent=L.hello(ME.name);$('#role').textContent=EV.ROLES[ME.role][lang==='bn'?'bn':'en']}
+  if(loaded)render()}
+$$('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+
+/* ---------- small helpers ---------- */
+let tt;function toast(m,ms){$('#toastT').textContent=m;$('#toast').classList.add('show');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('show'),ms||2600)}
+function ask(h,p){return new Promise(r=>{$('#cfH').textContent=h;$('#cfP').textContent=p;$('#cf').classList.add('open');$('#cfYes').onclick=()=>{$('#cf').classList.remove('open');r(true)};$('#cfNo').onclick=()=>{$('#cf').classList.remove('open');r(false)}})}
+/* ---------- photos: crop, resize (never stretched), save as WebP ---------- */
+const OUT_MAX=1600,QUAL=.8;
+let WEBP=null;const canWebp=()=>{if(WEBP===null){const c=document.createElement('canvas');c.width=c.height=1;WEBP=c.toDataURL('image/webp').startsWith('data:image/webp')}return WEBP};
+const kb=n=>n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+const bytesOf=d=>Math.round((d.length-d.indexOf(',')-1)*.75);
+const loadImg=f=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=URL.createObjectURL(f)});
+/* the crop box, in the photo's own pixels: same shape as the ratio, as big as fits, divided by zoom */
+function box(j){const W=j.img.naturalWidth,H=j.img.naturalHeight,r=j.ratio||W/H;let cw,ch;if(W/H>r){ch=H;cw=H*r}else{cw=W;ch=W/r}return{cw:cw/j.z,ch:ch/j.z}}
+function clampJ(j){const{cw,ch}=box(j),W=j.img.naturalWidth,H=j.img.naturalHeight;j.cx=Math.min(W-cw/2,Math.max(cw/2,j.cx));j.cy=Math.min(H-ch/2,Math.max(ch/2,j.cy))}
+function exportJ(j){clampJ(j);const{cw,ch}=box(j),k=Math.min(1,OUT_MAX/Math.max(cw,ch)),c=document.createElement('canvas');
+  c.width=Math.round(cw*k);c.height=Math.round(ch*k);const x=c.getContext('2d');x.imageSmoothingQuality='high';
+  x.drawImage(j.img,j.cx-cw/2,j.cy-ch/2,cw,ch,0,0,c.width,c.height);
+  j.out=c.toDataURL(canWebp()?'image/webp':'image/jpeg',QUAL);j.bytes=bytesOf(j.out);j.w=c.width;j.h=c.height;j.fmt=canWebp()?'WebP':'JPG';return j}
+async function newJob(f,ratio){const img=await loadImg(f);return exportJ({file:f,img,ratio,z:1,cx:img.naturalWidth/2,cy:img.naturalHeight/2})}
+const sizeLine=j=>`<s>${kb(j.file.size)}</s> → <b>${kb(j.bytes)}</b> · ${j.w}×${j.h} ${j.fmt}`;
+
+/* the crop window */
+let CJ=null,cDone=null,cK=1,cT;
+function openCrop(j,ratios){return new Promise(res=>{CJ=Object.assign({},j);cDone=res;
+  $('#cRatios').innerHTML=ratios.map(([lab,v])=>`<button data-r="${v}" class="${(CJ.ratio||0)===v?'on':''}">${lab}</button>`).join('');
+  $('#cRatios').hidden=ratios.length<2;$('#cNote').textContent=ratios.length<2?L.cLocked:'';
+  $$('#cRatios button').forEach(b=>b.onclick=()=>{CJ.ratio=+b.dataset.r||null;CJ.z=1;$('#cZoom').value=1;$$('#cRatios button').forEach(x=>x.classList.toggle('on',x===b));cDraw()});
+  $('#cZoom').value=CJ.z;$('#cImg').src=CJ.img.src;$('#crop').classList.add('open');requestAnimationFrame(cDraw)})}
+function cDraw(){const st=$('#cStage'),{cw,ch}=box(CJ);clampJ(CJ);
+  let FW=st.parentElement.clientWidth-36,FH=FW*ch/cw;const mh=innerHeight*.5;if(FH>mh){FH=mh;FW=FH*cw/ch}
+  st.style.width=FW+'px';st.style.height=FH+'px';cK=FW/cw;const im=$('#cImg');
+  im.style.width=CJ.img.naturalWidth*cK+'px';im.style.left=-(CJ.cx-cw/2)*cK+'px';im.style.top=-(CJ.cy-ch/2)*cK+'px';
+  clearTimeout(cT);cT=setTimeout(()=>{exportJ(CJ);$('#cSize').innerHTML=sizeLine(CJ)},200)}
+(()=>{const st=$('#cStage');let p=null;
+  st.addEventListener('pointerdown',e=>{p=[e.clientX,e.clientY];st.setPointerCapture(e.pointerId)});
+  st.addEventListener('pointermove',e=>{if(!p)return;CJ.cx-=(e.clientX-p[0])/cK;CJ.cy-=(e.clientY-p[1])/cK;p=[e.clientX,e.clientY];cDraw()});
+  st.addEventListener('pointerup',()=>p=null);st.addEventListener('pointercancel',()=>p=null);
+  st.addEventListener('wheel',e=>{e.preventDefault();CJ.z=Math.min(4,Math.max(1,CJ.z*(e.deltaY<0?1.08:.93)));$('#cZoom').value=CJ.z;cDraw()},{passive:false});
+  $('#cZoom').oninput=e=>{CJ.z=+e.target.value;cDraw()};
+  $('#cOk').onclick=()=>{exportJ(CJ);$('#crop').classList.remove('open');cDone(CJ)};
+  $('#cNo').onclick=()=>{$('#crop').classList.remove('open');cDone(null)};
+  addEventListener('resize',()=>{if($('#crop').classList.contains('open'))cDraw()});})();
+const RAT_G=()=>[[L.cOrig,0],[L.cSq,1],['4:3',4/3],['16:9',16/9]],RAT_S=()=>[['4:3',4/3]];
+const svgCrop='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v14a2 2 0 0 0 2 2h14M18 22V8a2 2 0 0 0-2-2H2"/></svg>';
+
+
+const fileData=f=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(f)});
+const today=EV.isoToday;
+const busy=async(btn,fn)=>{btn.classList.add('saving');const old=btn.innerHTML;btn.innerHTML=`<span>${L.saving}</span>`;try{return await fn()}catch(e){console.error(e);toast(e&&e.code?EV.niceError(e):(e.message||L.err),4000);return false}finally{btn.classList.remove('saving');btn.innerHTML=old}};
+
+/* ---------- data ---------- */
+let ME=null,NOTICES=[],PHOTOS=[],SLIDES=[],loaded=false;
+const mayDel=x=>EV.can.edit(ME)||x.by===ME.uid;
+/* what the homepage looks like before anyone has published it (read from the page itself) */
+let baseReady;
+function baseModel(){const f=$('#base'),d=f.contentDocument,html={};REG.forEach(s=>{const e=d.querySelector(s);if(e)html[s]=e.innerHTML});
+  return{html,slides:JSON.parse(JSON.stringify(f.contentWindow.eval('HERO_SLIDES'))),vars:{},font:''}}
+async function refresh(){
+  const jobs=[EV.listNotices(),EV.listGallery()];
+  if(EV.can.edit(ME))jobs.push(EV.loadModel('home',false).then(async h=>(h&&h.model&&h.model.slides)||(await baseReady,baseModel().slides)));
+  const r=await Promise.all(jobs);NOTICES=r[0];PHOTOS=r[1];SLIDES=r[2]||[];loaded=true;render();
+}
+async function changeSlides(fn,note){await baseReady;await EV.changeLiveAndDraft('home',m=>{if(!Array.isArray(m.slides)||!m.slides.length)m.slides=baseModel().slides;fn(m.slides)},baseModel(),'slides.change',note);await refresh()}
+
+/* ---------- draw the lists ---------- */
+const svgX='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>';
+const svgU='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+let justAdded=null;
+function render(){
+  $('#nList').innerHTML=NOTICES.map((x,i)=>{const[dd,mm]=fmtDate(x.date).split(' ');const f=x.file;
+    return`<div class="item"><div class="date"><b>${esc(dd)}</b><small>${esc(mm||'')}</small></div>
+    <div class="t">${esc(x.title)}${i===0&&justAdded==='n'?`<span class="new">${L.newB}</span>`:''}<small>${!f?L.noFile:f.kind==='link'?'🔗 '+L.linked:'📎 '+L.attached}</small><span class="by">${esc(L.by(x.name||''))}</span></div>
+    ${mayDel(x)?`<button class="ib" data-dn="${i}" title="${L.remove}">${svgX}</button>`:''}</div>`}).join('')||`<div class="empty">—</div>`;
+  $('#gList').innerHTML=PHOTOS.map((x,i)=>`<div class="ph"><img src="${esc(x.src)}" alt="" loading="lazy"/>${i<8?`<b class="on">${L.onHome}</b>`:''}<span>${esc(x.caption)}</span>${mayDel(x)?`<button data-dp="${i}" title="${L.remove}">${svgX}</button>`:''}</div>`).join('')||`<div class="empty" style="grid-column:1/-1">—</div>`;
+  $('#sList').innerHTML=SLIDES.map((x,i)=>`<div class="item"><img class="thumb" src="${esc(x.img)}" alt=""/><div class="t">${esc(x.eb||'—')}<small>${i===0?L.first:'#'+(i+1)}</small></div>
+    <button class="ib mv" data-up="${i}" title="${L.up}" ${i?'':'disabled'}>${svgU}</button><button class="ib" data-ds="${i}" title="${L.remove}">${svgX}</button></div>`).join('');
+  $$('[data-dn]').forEach(b=>b.onclick=async()=>{if(!await ask(L.delN,L.delSub))return;await busy(b,()=>EV.removeNotice(NOTICES[+b.dataset.dn]));await refresh();toast(L.removed)});
+  $$('[data-dp]').forEach(b=>b.onclick=async()=>{if(!await ask(L.delP,L.delSub))return;await busy(b,()=>EV.removePhoto(PHOTOS[+b.dataset.dp]));await refresh();toast(L.removed)});
+  $$('[data-ds]').forEach(b=>b.onclick=async()=>{if(SLIDES.length<2)return toast(L.last);if(!await ask(L.delS,L.delSub))return;const i=+b.dataset.ds,cap=SLIDES[i].eb;
+    if(await busy(b,()=>changeSlides(a=>a.splice(i,1),'Removed slideshow photo: '+cap))!==false)toast(L.removed)});
+  $$('[data-up]').forEach(b=>b.onclick=async()=>{const i=+b.dataset.up;if(await busy(b,()=>changeSlides(a=>{[a[i-1],a[i]]=[a[i],a[i-1]]},'Changed the slideshow order'))!==false)toast(L.moved)});
+}
+
+/* ---------- tabs and forms ---------- */
+$$('.tab').forEach(b=>b.onclick=()=>{$$('.tab').forEach(x=>x.classList.toggle('on',x===b));$$('.view').forEach(v=>v.hidden=v.id!=='v-'+b.dataset.v)});
+$$('[data-open]').forEach(b=>b.onclick=()=>{const s=$('#'+b.dataset.open);s.classList.add('open');b.style.display='none';const f=s.querySelector('textarea,input:not([type=file])');if(f&&f.type!=='date')f.focus()});
+function closeSheet(id){const s=$('#'+id);s.classList.remove('open');$(`[data-open="${id}"]`).style.display='';s.querySelectorAll('input,textarea').forEach(i=>{if(i.type!=='date')i.value=''});s.querySelectorAll('.pick').forEach(p=>{p.classList.remove('has');p.querySelector('span').textContent=L[p.querySelector('span').dataset.t]});s.querySelectorAll('.prev').forEach(p=>p.innerHTML='');
+  if(id==='gForm'){gJobs=[];$('#gHelp').hidden=true}if(id==='sForm')sJob=null;
+  if(id==='nForm'){$('#nMode button').click()}}
+$$('[data-close]').forEach(b=>b.onclick=()=>closeSheet(b.dataset.close));
+function picked(inp,pick){inp.onchange=()=>{const fs=[...inp.files];if(!fs.length)return;pick.classList.add('has');pick.querySelector('span').textContent=fs.length>1?L.chosen(fs.length):fs[0].name}}
+picked($('#nF'),$('#nPick'));
+let nMode='file';
+$$('#nMode button').forEach(b=>b.onclick=()=>{nMode=b.dataset.m;$$('#nMode button').forEach(x=>x.classList.toggle('on',x===b));$('#nPick').hidden=nMode!=='file';$('#nLinkBox').hidden=nMode!=='link';if(nMode==='link')$('#nU').focus()});
+let gJobs=[];
+function drawG(){$('#gPrev').innerHTML=gJobs.map((j,i)=>`<div class="pv" data-cj="${i}"><img src="${j.out}" alt=""/><small>${kb(j.bytes)}</small><span class="cb">${svgCrop}</span></div>`).join('');
+  $('#gHelp').hidden=!gJobs.length;
+  const tot=gJobs.reduce((a,j)=>a+j.file.size,0),out=gJobs.reduce((a,j)=>a+j.bytes,0);
+  $('#gPick').querySelector('span').textContent=gJobs.length?L.chosen(gJobs.length)+'  ·  '+kb(tot)+' → '+kb(out):L.gPickT;
+  $$('#gPrev [data-cj]').forEach(d=>d.onclick=async()=>{const i=+d.dataset.cj,r=await openCrop(gJobs[i],RAT_G());if(r){gJobs[i]=r;drawG()}})}
+$('#gF').onchange=async()=>{const fs=[...$('#gF').files];if(!fs.length)return;$('#gPick').classList.add('has');$('#gPrev').innerHTML=`<div class="busy">${L.working}</div>`;
+  gJobs=[];for(const f of fs){try{gJobs.push(await newJob(f,null))}catch(e){}}drawG()};
+let sJob=null;
+function drawS(){$('#sPrev').innerHTML=sJob?`<div class="pv" id="sRe"><img src="${sJob.out}" alt=""/><span class="cb">${svgCrop}</span></div><div class="sz">${sizeLine(sJob)}</div>`:'';
+  $('#sPick').classList.toggle('has',!!sJob);if(sJob){$('#sPick').querySelector('span').textContent=sJob.file.name;$('#sRe').onclick=async()=>{const r=await openCrop(sJob,RAT_S());if(r){sJob=r;drawS()}}}}
+$('#sF').onchange=async()=>{const f=$('#sF').files[0];if(!f)return;let j;try{j=await newJob(f,4/3)}catch(e){return}const r=await openCrop(j,RAT_S());sJob=r||sJob;$('#sF').value='';drawS()};
+$('#nD').value=today();
+
+$('#nSave').onclick=async e=>{const t=$('#nT').value.trim();if(!t){$('#nT').focus();return toast(L.needT)}
+  let file=null;
+  if(nMode==='link'){const v=$('#nU').value.trim();if(v){if(!/^https?:\/\/\S+\.\S+/.test(v)){$('#nU').focus();return toast(L.badLink)}file={kind:'link',url:v}}}
+  else{const f=$('#nF').files[0];if(f&&!f.type.startsWith('image/')&&f.size>700*1024)return toast(L.bigPdf,6000)}
+  const ok=await busy(e.currentTarget,async()=>{
+    if(nMode==='file'){const f=$('#nF').files[0];
+      if(f){if(f.type.startsWith('image/')){const j=await newJob(f,null);file={kind:'media',id:await EV.putMedia(j.out),type:'image'}}
+        else file={kind:'media',id:await EV.putMedia(await fileData(f)),type:'pdf'}}}
+    await EV.addNotice({title:t,date:$('#nD').value||today(),file});return true});
+  if(ok){justAdded='n';closeSheet('nForm');$('#nD').value=today();await refresh();toast(L.posted)}};
+$('#gSave').onclick=async e=>{if(!gJobs.length)return toast(L.needP);const c=$('#gC').value.trim(),n=gJobs.length;
+  const ok=await busy(e.currentTarget,async()=>{for(const j of [...gJobs].reverse())await EV.addPhoto({src:j.out,caption:c});await EV.log('photo.add',`${n} photo${n>1?'s':''}${c?': '+c:''}`);return true});
+  if(ok){closeSheet('gForm');await refresh();toast(L.uploadedN(n))}};
+$('#sSave').onclick=async e=>{if(!sJob)return toast(L.needP);const d=sJob.out,cap=$('#sC').value.trim()||'NASCD';
+  const ok=await busy(e.currentTarget,()=>changeSlides(a=>a.push({img:d,eb:cap,t:'',p:'',b:[]}),'Added slideshow photo: '+cap));
+  if(ok!==false){closeSheet('sForm');toast(L.added)}};
+$('#out').onclick=async e=>{e.preventDefault();await EV.logout();location.href='/admin/'};
+
+/* ---------- start ---------- */
+baseReady=new Promise(r=>{const f=$('#base');const go=async()=>{try{await f.contentWindow.__EV_READY}catch(e){}r()};if(f.contentDocument&&f.contentDocument.readyState==='complete'&&f.contentWindow.__EV_READY)go();else f.addEventListener('load',go)});
+(async()=>{
+  const{user,me}=await EV.whoAmI();
+  if(!user||!EV.can.post(me)){location.replace('/admin/');return}
+  ME=me;$('#av').textContent=(me.name||'?').trim()[0].toUpperCase();
+  if(!EV.can.edit(me)){$('#tabSlides').hidden=true;$('.tabs').style.gridTemplateColumns='repeat(2,1fr)';$('#v-slides').remove()}
+  setLang(lang);
+  try{await refresh()}catch(e){console.error(e);toast(EV.niceError(e),5000)}
+  $('#wait').hidden=true;$('#tabsNav').hidden=false;
+  if(location.hash==='#gallery')$('[data-v=gallery]').click();
+})();
+</script>
+</body>
+</html>

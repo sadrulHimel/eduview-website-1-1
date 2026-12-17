@@ -1,0 +1,60 @@
+rules_version = '2';
+// EduView website — who may read and change what.
+// Every collection exists twice: "pages" (real website) and "test_pages" (test copy).
+// Roles (in users / test_users):  poster 1 · editor 2 · admin 3 · super 4
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function pre(c)  { return c.matches('test_.*') ? 'test_' : ''; }
+    function kind(c) { return c.matches('test_.*') ? c.replace('^test_', '') : c; }
+    function signedIn() { return request.auth != null; }
+    function userPath(c) { return /databases/$(database)/documents/$(pre(c) + 'users')/$(request.auth.uid); }
+    function lvl(c) {
+      return signedIn() && exists(userPath(c)) && get(userPath(c)).data.get('active', true) == true
+        ? {'poster': 1, 'editor': 2, 'admin': 3, 'super': 4}.get(get(userPath(c)).data.get('role', ''), 0)
+        : 0;
+    }
+    function mine() { return request.resource.data.by == request.auth.uid; }
+    function ownerUid(c) { return get(/databases/$(database)/documents/$(pre(c) + 'meta')/owner).data.uid; }
+
+    match /{c}/{id} {
+      // ---- public website content: anyone can read ----
+      allow read: if kind(c) in ['pages', 'media', 'notices', 'gallery'];
+
+      // pages: editors publish; only admins delete
+      allow create, update: if kind(c) == 'pages' && lvl(c) >= 2;
+      allow delete:         if kind(c) == 'pages' && lvl(c) >= 3;
+
+      // drafts: editors and up
+      allow read, write: if kind(c) == 'drafts' && lvl(c) >= 2;
+
+      // version history: editors read and add; nobody changes; admins clear
+      allow read:   if kind(c) == 'versions' && lvl(c) >= 2;
+      allow create: if kind(c) == 'versions' && lvl(c) >= 2 && mine();
+      allow delete: if kind(c) == 'versions' && lvl(c) >= 3;
+
+      // photos and files: any staff member adds (under 1 MB); admins delete
+      allow create: if kind(c) == 'media' && lvl(c) >= 1 && mine() && request.resource.data.data is string && request.resource.data.data.size() < 1000000;
+      allow delete: if kind(c) == 'media' && lvl(c) >= 3;
+
+      // notices and gallery photos: teachers add and change their own; editors change any
+      allow create: if kind(c) in ['notices', 'gallery'] && lvl(c) >= 1 && mine();
+      allow update: if kind(c) in ['notices', 'gallery'] && (lvl(c) >= 2 || (lvl(c) >= 1 && resource.data.by == request.auth.uid && request.resource.data.by == request.auth.uid));
+      allow delete: if kind(c) in ['notices', 'gallery'] && (lvl(c) >= 2 || (lvl(c) >= 1 && resource.data.by == request.auth.uid));
+
+      // activity log: staff add their own lines; admins read; nobody edits or deletes
+      allow create: if kind(c) == 'log' && lvl(c) >= 1 && request.resource.data.uid == request.auth.uid;
+      allow read:   if kind(c) == 'log' && lvl(c) >= 3;
+
+      // people: you can see yourself; admins see everyone; only the Super Admin changes roles
+      allow read:  if kind(c) == 'users' && signedIn() && (id == request.auth.uid || lvl(c) >= 3);
+      allow write: if kind(c) == 'users' && lvl(c) >= 4 && id != request.auth.uid;
+      allow create: if kind(c) == 'users' && signedIn() && id == request.auth.uid && ownerUid(c) == request.auth.uid
+                       && request.resource.data.role == 'super';
+
+      // first-time setup: the first person to log in claims the website (only once)
+      allow read:   if kind(c) == 'meta' && signedIn();
+      allow create: if kind(c) == 'meta' && id == 'owner' && signedIn() && request.resource.data.uid == request.auth.uid;
+    }
+  }
+}

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" class="ev-wait">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Navy Anchorage School and College Dhaka</title>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700;800&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/css/style.css"/>
+<style>.ev-wait .phead-in,.ev-wait .wrap{visibility:hidden;animation:evshow 0s 1.5s forwards}@keyframes evshow{to{visibility:visible}}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="logo" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="48" fill="#0b4d63" stroke="#e9c46a" stroke-width="3"/>
+    <circle cx="50" cy="50" r="40" fill="none" stroke="#e9c46a" stroke-width=".8"/>
+    <g fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round">
+      <circle cx="50" cy="27" r="5.5"/><path d="M50 33V72M38 42H62M27 60Q50 90 73 60M27 60l-3-7M27 60l7-2M73 60l3-7M73 60l-7-2"/>
+    </g>
+  </symbol>
+</defs></svg>
+<!-- ============ TOP BAR ============ -->
+<div class="topbar">
+  <div class="topbar-in">
+    <span>☎ 01769714061 &nbsp;·&nbsp; ✉ anchoragedhaka@gmail.com</span>
+    <span class="tb-right"><b id="today"></b><a href="https://eduview-diary.web.app" target="_blank" rel="noopener">EduView Diary Portal</a><a href="/admin/">Login</a></span>
+  </div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="index.html">
+      <svg class="logo" viewBox="0 0 100 100"><use href="#logo" width="100" height="100"/></svg>
+      <span class="bn"><b>Navy Anchorage School and College Dhaka</b><small>EIIN 138368 · Bangladesh Navy</small></span>
+    </a>
+    <nav class="dnav" id="dnav" aria-label="Main"></nav>
+    <div class="hact">
+      <button class="ibtn" id="sbtn" aria-label="Search">⌕</button>
+      <button class="ibtn burger" id="burger" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+  <div class="sbar" id="sbar">
+    <div class="sbar-in">
+      <input id="q" type="search" placeholder="Search pages — try “routine”, “admission”, “results”…" autocomplete="off"/>
+      <div class="results" id="res"></div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ MOBILE DRAWER ============ -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Menu">
+  <div class="drawer-top"><b>Menu</b><button class="ibtn" id="dclose" aria-label="Close">✕</button></div>
+  <nav id="mnav"></nav>
+  <div class="drawer-foot">
+    <a href="/admin/" class="btn c">Login</a>
+    <a href="https://eduview-diary.web.app" target="_blank" rel="noopener" class="btn o2">EduView Diary Portal</a>
+    <p>☎ 01769714061<br/>✉ anchoragedhaka@gmail.com</p>
+  </div>
+</aside>
+
+<main>
+  <section class="phead"><div class="phead-in"><nav class="crumb"><a href="index.html">Home</a><span>›</span><span>Page</span></nav><h1>&nbsp;</h1></div></section>
+  <div class="wrap"></div>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <div class="g">
+    <div><h5>Navy Anchorage School and College Dhaka</h5><p>A premier educational institution administered by the Bangladesh Navy, committed to academic excellence, discipline and national values.</p></div>
+    <div><h5>Explore</h5><ul><li><a href="about.html">About NASCD</a></li><li><a href="admission.html">Admission</a></li><li><a href="notices.html">Notices</a></li><li><a href="gallery-photos.html">Gallery</a></li></ul></div>
+    <div><h5>Academic</h5><ul><li><a href="academic-calendar.html">Calendar</a></li><li><a href="class-routine.html">Routine</a></li><li><a href="syllabus.html">Syllabus</a></li><li><a href="exam-results.html">Results</a></li></ul></div>
+    <div><h5>Contact</h5><p>☎ 01769714061<br/>✉ anchoragedhaka@gmail.com<br/>Khilkhet Naval Area, Namapara, Khilkhet, Dhaka-1229</p><a class="map" href="https://www.google.com/maps/search/?api=1&query=Navy+Anchorage+School+and+College+Dhaka" target="_blank" rel="noopener">◉ Find us on map</a></div>
+  </div>
+  <div class="b">Today <b>53</b> · Weekly <b>2,353</b> · Monthly <b>3,065</b> · Yearly <b>30,521</b> · Grand Total <b>35,992</b><br/>© Navy Anchorage School and College Dhaka · EIIN 138368 · Powered by EduView System</div>
+</footer>
+
+<div class="lb" id="lb"><button class="lb-x" id="lbx">✕</button><div class="lb-box" id="lbb"></div></div>
+
+<script type="module">
+import { KNOWN, AUTO, newModel } from '/js/ev-templates.js';
+import { SLUG } from '/js/ev-live.js';
+/* runs after the data arrives, before the page is shown */
+window.__EV_BEFORE = async r => {
+  const slug = SLUG;
+  if (r.page && r.page.model) { document.title = (r.page.title || KNOWN[slug] || 'Page') + ' · NASCD'; return; }
+  const title = KNOWN[slug];
+  if (AUTO[slug]) { r.page = { model: newModel(AUTO[slug], title), title }; r.page.model.title = title; }
+  else if (title) { r.page = { model: { html: { '.phead-in': newModel('blank', title).html['.phead-in'], '.wrap': '<section class="sec soon"><div class="ev-soon"><b>Coming soon</b><p>This page is being prepared. Please check back later, or contact the school office.</p><a class="btn c" href="index.html">Back to home</a> <a class="btn o2" href="contact.html">Contact us</a></div></section>' } }, title }; }
+  else { r.page = { model: { html: { '.phead-in': newModel('blank', 'Page not found').html['.phead-in'], '.wrap': '<section class="sec soon"><div class="ev-soon"><b>404</b><p>We could not find this page. It may have been moved or removed.</p><a class="btn c" href="index.html">Back to home</a></div></section>' } }, title: 'Page not found' }; }
+  document.title = r.page.title + ' · NASCD';
+};
+</script>
+</body>
+</html>

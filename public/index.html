@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="ev-wait">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Navy Anchorage School and College Dhaka</title>
 <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700;800&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="css/style.css"/>
+<link rel="stylesheet" href="/css/style.css"/>
+<style>.ev-wait .hero-l,.ev-wait .wrap,.ev-wait .nstrip,.ev-wait .hc{visibility:hidden;animation:evshow 0s 1.5s forwards}@keyframes evshow{to{visibility:visible}}</style>
 </head>
 <body>
 
@@ -53,7 +54,7 @@
 <div class="topbar">
   <div class="topbar-in">
     <span>☎ 01769714061 &nbsp;·&nbsp; ✉ anchoragedhaka@gmail.com</span>
-    <span class="tb-right"><b id="today"></b><a href="#">EduView Diary Portal</a><a href="#">Login</a></span>
+    <span class="tb-right"><b id="today"></b><a href="https://eduview-diary.web.app" target="_blank" rel="noopener">EduView Diary Portal</a><a href="/admin/">Login</a></span>
   </div>
 </div>
 
@@ -84,8 +85,8 @@
   <div class="drawer-top"><b>Menu</b><button class="ibtn" id="dclose" aria-label="Close">✕</button></div>
   <nav id="mnav"></nav>
   <div class="drawer-foot">
-    <a href="#" class="btn c">Login</a>
-    <a href="#" class="btn o2">EduView Diary Portal</a>
+    <a href="/admin/" class="btn c">Login</a>
+    <a href="https://eduview-diary.web.app" target="_blank" rel="noopener" class="btn o2">EduView Diary Portal</a>
     <p>☎ 01769714061<br/>✉ anchoragedhaka@gmail.com</p>
   </div>
 </aside>
@@ -121,7 +122,7 @@
         <button class="on" data-t="p">Parents</button><button data-t="s">Students</button><button data-t="a">Applicants</button><button data-t="t">Staff &amp; Visitors</button>
       </div>
       <div class="panel on" id="p">
-        <a class="go" href="#"><i>❖</i><div><b>Diary Portal</b><span>Daily lessons &amp; homework</span></div></a>
+        <a class="go" href="https://eduview-diary.web.app" target="_blank" rel="noopener"><i>❖</i><div><b>Diary Portal</b><span>Daily lessons &amp; homework</span></div></a>
         <a class="go" href="class-routine.html"><i>▦</i><div><b>Class Routine</b><span>Timetable by class</span></div></a>
         <a class="go" href="exam-results.html"><i>★</i><div><b>Exam Results</b><span>Marks &amp; board results</span></div></a>
         <a class="go" href="academic-calendar.html"><i>◷</i><div><b>Academic Calendar</b><span>Exams, holidays, events</span></div></a>
@@ -250,7 +251,7 @@
 
     <!-- DIARY + LINKS -->
     <section class="sec">
-      <div class="diary"><div><h3>EduView Diary Portal</h3><p>Track your child's daily lessons and homework in real time through our digital diary system.</p></div><a href="#" class="btn">Open Diary Portal</a></div>
+      <div class="diary"><div><h3>EduView Diary Portal</h3><p>Track your child's daily lessons and homework in real time through our digital diary system.</p></div><a href="https://eduview-diary.web.app" target="_blank" rel="noopener" class="btn">Open Diary Portal</a></div>
       <div class="chips"><a href="#">Education Board</a><a href="#">Ministry of Education</a><a href="#">Banbeis</a><a href="#">NCTB</a><a href="#">BISCTG</a><a href="#">DSHE</a></div>
     </section>
 
@@ -270,6 +271,6 @@
 
 <div class="lb" id="lb"><button class="lb-x" id="lbx">✕</button><div class="lb-box" id="lbb"></div></div>
 
-<script src="js/main.js"></script>
+<script type="module" src="/js/ev-live.js"></script>
 </body>
 </html>

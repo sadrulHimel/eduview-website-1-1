@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Notice · Navy Anchorage School and College Dhaka</title>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Work Sans',Arial,sans-serif;background:#f3f5f8;color:#16282f;min-height:100vh;display:flex;flex-direction:column}
+.bar{background:#073b4c;color:#fff;padding:12px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.bar a{color:#fff;text-decoration:none;font-weight:600}
+.bar .t{flex:1;min-width:200px}.bar h1{font-family:Bitter,Georgia,serif;font-size:1.15rem;line-height:1.3}.bar small{opacity:.75}
+.btn{background:#ef6f4f;color:#fff!important;padding:9px 16px;border-radius:10px;font-weight:700}
+.back{opacity:.85}
+.view{flex:1;display:flex;justify-content:center;padding:14px}
+.view iframe{width:100%;max-width:1000px;flex:1;border:0;border-radius:12px;background:#fff;min-height:80vh}
+.view img{max-width:100%;max-height:none;border-radius:12px;background:#fff;align-self:flex-start;box-shadow:0 4px 20px rgba(0,0,0,.08)}
+.msg{text-align:center;color:#5a6b72;padding:60px 20px;font-size:1.05rem}
+</style>
+</head>
+<body>
+<div class="bar"><a class="back" href="/notices.html">← All notices</a><div class="t"><h1 id="t">Loading notice…</h1><small id="d"></small></div><a class="btn" id="dl" hidden>Download</a></div>
+<div class="view" id="v"><p class="msg" id="m">Loading…</p></div>
+<script>window.__EV_LIB = true;</script>
+<script type="module">
+import { api, fmtDate } from '/js/ev-live.js';
+const id = new URLSearchParams(location.search).get('id'), $ = s => document.querySelector(s);
+const fail = t => { $('#t').textContent = 'Notice not found'; $('#m').textContent = t; };
+(async () => {
+  if (!id) return fail('This link is missing the notice number.');
+  const n = await api.rget('notices', id).catch(() => null);
+  if (!n) return fail('This notice may have been removed.');
+  $('#t').textContent = n.title; $('#d').textContent = new Date(n.date + 'T00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  document.title = n.title + ' · NASCD';
+  if (!n.file) return $('#m').textContent = 'This notice has no attached file.';
+  if (n.file.kind === 'link') return location.replace(n.file.url);
+  const data = await api.media(n.file.id).catch(() => null);
+  if (!data) return fail('The file could not be loaded. Please try again later.');
+  const blob = await (await fetch(data)).blob(), url = URL.createObjectURL(blob), pdf = blob.type === 'application/pdf';
+  const dl = $('#dl'); dl.hidden = false; dl.href = url; dl.download = n.title.replace(/[^\w\- ]+/g, '').slice(0, 60) + (pdf ? '.pdf' : blob.type === 'image/webp' ? '.webp' : '.jpg');
+  $('#v').innerHTML = pdf ? `<iframe src="${url}" title="Notice"></iframe>` : `<img src="${url}" alt=""/>`;
+})();
+</script>
+</body>
+</html>

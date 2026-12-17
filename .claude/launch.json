@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "test-site",
+      "runtimeExecutable": "firebase",
+      "runtimeArgs": ["serve", "--only", "hosting", "--config", "firebase.test.json", "--project", "eduview-website", "--port", "5055"],
+      "port": 5055
+    }
+  ]
+}

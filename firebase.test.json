@@ -1,0 +1,8 @@
+{
+  "hosting": {
+    "public": "test-site",
+    "ignore": ["**/.*"],
+    "rewrites": [{ "source": "**", "destination": "/page.html" }]
+  },
+  "firestore": { "rules": "firestore.rules" }
+}

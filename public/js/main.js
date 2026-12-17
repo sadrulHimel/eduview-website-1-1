@@ -14,6 +14,9 @@ const NAV=[
   {t:'Gallery',s:[['Photos','gallery-photos.html','photo'],['Videos','gallery-videos.html','video'],['Magazine','magazine.html','']]},
   {t:'Contact Us',h:'contact.html',k:'phone email address map'}
 ];
+/* pages added in the website editor ("+ New page") join their menu group */
+(window.__EV_MENU||[]).forEach(x=>{const g=NAV.find(n=>n.t===x.group&&n.s);const h=x.slug+'.html';
+  if(g){if(!g.s.some(s=>s[1]===h))g.s.push([x.title,h,x.k||''])}else if(!NAV.some(n=>n.h===h))NAV.splice(NAV.length-1,0,{t:x.title,h})});
 const page=location.pathname.split('/').pop()||'index.html';
 const isOn=h=>h===page;
 
@@ -65,6 +68,7 @@ document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{
 /* ---------- Calendar ---------- */
 const M=['January','February','March','April','May','June','July','August','September','October','November','December'],D=['Su','Mo','Tu','We','Th','Fr','Sa'];
 const n0=new Date();let cy=n0.getFullYear(),cm=n0.getMonth();
+if(document.getElementById('cg')){
 function cal(){
   const f=new Date(cy,cm,1).getDay(),n=new Date(cy,cm+1,0).getDate(),t=new Date();
   document.getElementById('ct').textContent=M[cm]+' '+cy;
@@ -76,6 +80,7 @@ function cal(){
 document.getElementById('cp').onclick=()=>{cm--;if(cm<0){cm=11;cy--}cal()};
 document.getElementById('cn').onclick=()=>{cm++;if(cm>11){cm=0;cy++}cal()};
 cal();
+}
 
 /* ---------- Count-up numbers ---------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{
@@ -86,14 +91,16 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{
     requestAnimationFrame(step);
   });
 }),{threshold:.4});
-io.observe(document.getElementById('nums'));
+document.querySelectorAll('.nums').forEach(n=>io.observe(n));
 
 /* ---------- Lightbox ---------- */
 const lb=document.getElementById('lb'),lbb=document.getElementById('lbb');
-document.querySelectorAll('.tile').forEach(t=>t.addEventListener('click',()=>{lbb.innerHTML='';lbb.appendChild(t.querySelector('img,svg').cloneNode(true));lb.classList.add('open');document.body.style.overflow='hidden'}));
-const closeLb=()=>{lb.classList.remove('open');document.body.style.overflow=''};
+const closeLb=()=>{if(!lb)return;lb.classList.remove('open');document.body.style.overflow=''};
+if(lb){
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.tile');if(!t||window.__EDIT)return;const m=t.querySelector('img,svg');if(!m)return;lbb.innerHTML='';lbb.appendChild(m.cloneNode(true));lb.classList.add('open');document.body.style.overflow='hidden'});
 document.getElementById('lbx').onclick=closeLb;
 lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+}
 addEventListener('keydown',e=>{if(e.key==='Escape'){closeLb();toggle(false)}});
 
 /* ---------- Hero carousel ---------- */
@@ -101,19 +108,9 @@ let HERO_SLIDES=[
 {img:'/image/hero-nascd-1.webp',eb:'Bangladesh Navy · Khilkhet, Dhaka',t:'Navy Anchorage <em>School and College</em> Dhaka',p:'Learning for life, from Pre-Primary to Class XII. A disciplined, caring community where academic excellence grows alongside integrity and patriotism.',b:[['Admission','admission.html','c'],['About NASCD','about.html','o']]},
   {img:'/image/hero-nascd2.webp',eb:'Our Campus',t:'A safe and inspiring <em>learning</em> environment',p:'Spacious classrooms, laboratories and playgrounds inside the secure Khilkhet Naval Area.',b:[['Why Study Here','why-nascd.html','c'],['Photo Gallery','gallery-photos.html','o']]},
   {img:'/image/hero-nascd3.webp',eb:'Admission Open',t:'Begin your child’s <em>journey</em> with us',p:'Apply online for Play Group and other classes. Check the circular, dates and eligibility.',b:[['Admission Circular','admission.html#circular','c'],['Contact Us','contact.html','o']]},
-  {img:'/image/hero-nascd4.webp',eb:'EduView Diary Portal',t:'Daily lessons and homework, <em>in real time</em>',p:'Parents can follow their child’s diary, routine and results from any device.',b:[['Open Diary Portal','#','c'],['Class Routine','class-routine.html','o']]}
+  {img:'/image/hero-nascd4.webp',eb:'EduView Diary Portal',t:'Daily lessons and homework, <em>in real time</em>',p:'Parents can follow their child’s diary, routine and results from any device.',b:[['Open Diary Portal','https://eduview-diary.web.app','c'],['Class Routine','class-routine.html','o']]}
 ];
 const HERO_MS=5500;
-const SITE={project:'YOUR_PROJECT_ID',key:'YOUR_WEB_API_KEY'};
-async function loadHero(){
-  try{
-    const r=await fetch(`https://firestore.googleapis.com/v1/projects/${SITE.project}/databases/(default)/documents/site/hero?key=${SITE.key}`);
-    if(!r.ok)throw 0;
-    const d=JSON.parse((await r.json()).fields.data.stringValue);
-    if(Array.isArray(d)&&d.length)return d;
-  }catch(e){}
-  return HERO_SLIDES;
-}
 function initHero(){
   const hero=document.getElementById('hero'),track=document.getElementById('hsTrack'),dots=document.getElementById('hsDots'),bar=document.getElementById('hsBar');
   if(!hero)return;
@@ -147,4 +144,6 @@ function initHero(){
   },{passive:true});
   restart();
 }
-loadHero().then(s=>{HERO_SLIDES=s;initHero()});
+/* slides saved in the website editor replace the ones above */
+if(window.__SAVED&&Array.isArray(window.__SAVED.slides)&&window.__SAVED.slides.length)HERO_SLIDES=window.__SAVED.slides;
+initHero();
