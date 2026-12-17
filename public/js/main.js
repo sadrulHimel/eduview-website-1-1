@@ -98,10 +98,10 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){closeLb();toggle(false)}});
 
 /* ---------- Hero carousel ---------- */
 let HERO_SLIDES=[
-{img:'/image/hero-nascd-1.png',eb:'Bangladesh Navy · Khilkhet, Dhaka',t:'Navy Anchorage <em>School and College</em> Dhaka',p:'Learning for life, from Pre-Primary to Class XII. A disciplined, caring community where academic excellence grows alongside integrity and patriotism.',b:[['Admission','admission.html','c'],['About NASCD','about.html','o']]},
-  {img:'/image/hero-nascd2.png',eb:'Our Campus',t:'A safe and inspiring <em>learning</em> environment',p:'Spacious classrooms, laboratories and playgrounds inside the secure Khilkhet Naval Area.',b:[['Why Study Here','why-nascd.html','c'],['Photo Gallery','gallery-photos.html','o']]},
-  {img:'/image/hero-nascd3.png',eb:'Admission Open',t:'Begin your child’s <em>journey</em> with us',p:'Apply online for Play Group and other classes. Check the circular, dates and eligibility.',b:[['Admission Circular','admission.html#circular','c'],['Contact Us','contact.html','o']]},
-  {img:'/image/hero-nascd4.png',eb:'EduView Diary Portal',t:'Daily lessons and homework, <em>in real time</em>',p:'Parents can follow their child’s diary, routine and results from any device.',b:[['Open Diary Portal','#','c'],['Class Routine','class-routine.html','o']]}
+{img:'/image/hero-nascd-1.webp',eb:'Bangladesh Navy · Khilkhet, Dhaka',t:'Navy Anchorage <em>School and College</em> Dhaka',p:'Learning for life, from Pre-Primary to Class XII. A disciplined, caring community where academic excellence grows alongside integrity and patriotism.',b:[['Admission','admission.html','c'],['About NASCD','about.html','o']]},
+  {img:'/image/hero-nascd2.webp',eb:'Our Campus',t:'A safe and inspiring <em>learning</em> environment',p:'Spacious classrooms, laboratories and playgrounds inside the secure Khilkhet Naval Area.',b:[['Why Study Here','why-nascd.html','c'],['Photo Gallery','gallery-photos.html','o']]},
+  {img:'/image/hero-nascd3.webp',eb:'Admission Open',t:'Begin your child’s <em>journey</em> with us',p:'Apply online for Play Group and other classes. Check the circular, dates and eligibility.',b:[['Admission Circular','admission.html#circular','c'],['Contact Us','contact.html','o']]},
+  {img:'/image/hero-nascd4.webp',eb:'EduView Diary Portal',t:'Daily lessons and homework, <em>in real time</em>',p:'Parents can follow their child’s diary, routine and results from any device.',b:[['Open Diary Portal','#','c'],['Class Routine','class-routine.html','o']]}
 ];
 const HERO_MS=5500;
 const SITE={project:'YOUR_PROJECT_ID',key:'YOUR_WEB_API_KEY'};
