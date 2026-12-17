@@ -12,7 +12,7 @@ import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendP
 import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, getDoc, getDocFromCache,
   getDocs, setDoc, addDoc, updateDoc, deleteDoc, collection, query, orderBy, limit, where, serverTimestamp, writeBatch }
   from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
-import { PREFIX, FIREBASE } from './ev-config.js';
+import { PREFIX, FIREBASE } from './ev-config.js?v=2';
 
 export const app = initializeApp(FIREBASE);
 export const auth = getAuth(app);

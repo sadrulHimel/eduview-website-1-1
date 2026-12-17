@@ -6,7 +6,7 @@
       newest notices and gallery photos, 4. starts main.js.
    Inside the editor (?edit) it shows the unpublished draft.
    ========================================================= */
-import { PREFIX, FIREBASE, DIARY_URL } from './ev-config.js';
+import { PREFIX, FIREBASE, DIARY_URL } from './ev-config.js?v=2';
 
 const KEY = FIREBASE.apiKey;
 const BASE = `https://firestore.googleapis.com/v1/projects/${FIREBASE.projectId}/databases/(default)/documents`;
@@ -109,7 +109,7 @@ function editButton() {
   document.body.appendChild(b);
 }
 function runMain() {
-  return new Promise(res => { const s = document.createElement('script'); s.src = '/js/main.js'; s.onload = s.onerror = res; document.body.appendChild(s); });
+  return new Promise(res => { const s = document.createElement('script'); s.src = '/js/main.js?v=2'; s.onload = s.onerror = res; document.body.appendChild(s); });
 }
 
 /* ---------- start ---------- */
@@ -121,7 +121,7 @@ if (!window.__EV_LIB) window.__EV_READY = (async () => {
   let model = null, pageInfo = null;
   if (!RAW) {
     const work = (async () => {
-      const core = EDIT ? import('./ev-core.js').then(async c => { await c.whoAmI(); window.__EVCORE = c; return c; }) : null;
+      const core = EDIT ? import('./ev-core.js?v=2').then(async c => { await c.whoAmI(); window.__EVCORE = c; return c; }) : null;
       const read = slug => EDIT ? core.then(c => c.loadModel(slug, true)).catch(e => (console.warn(e), null))
         : rget('pages', slug).then(async d => d && ({ model: await unpackText(d.model), title: d.title, template: d.template })).catch(() => null);
       const [page, notices, gallery, site] = await Promise.all([

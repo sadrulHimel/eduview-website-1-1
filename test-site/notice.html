@@ -24,7 +24,7 @@ body{font-family:'Work Sans',Arial,sans-serif;background:#f3f5f8;color:#16282f;m
 <div class="view" id="v"><p class="msg" id="m">Loading…</p></div>
 <script>window.__EV_LIB = true;</script>
 <script type="module">
-import { api, fmtDate } from '/js/ev-live.js';
+import { api, fmtDate } from '/js/ev-live.js?v=2';
 const id = new URLSearchParams(location.search).get('id'), $ = s => document.querySelector(s);
 const fail = t => { $('#t').textContent = 'Notice not found'; $('#m').textContent = t; };
 (async () => {

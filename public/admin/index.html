@@ -153,7 +153,7 @@ td select{border:1.5px solid var(--li);border-radius:9px;padding:6px 8px;backgro
 <div class="toast" id="toast"></div>
 
 <script type="module">
-import * as EV from '/js/ev-core.js';
+import * as EV from '/js/ev-core.js?v=2';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 let tt; const toast = m => { $('#toast').textContent = m; $('#toast').classList.add('show'); clearTimeout(tt); tt = setTimeout(() => $('#toast').classList.remove('show'), 2800); };
@@ -172,7 +172,7 @@ async function start() {
   $('#myRole').textContent = r.en; $('#myWhat').textContent = r.what;
   $$('[data-need]').forEach(t => t.hidden = EV.lvl(me) < +t.dataset.need);
   if (!EV.can.edit(me)) $('#postWhat').textContent = 'Send notices, gallery photos and slideshow photos. An Editor or Admin checks them before they go on the website.';
-  else EV.listPending().then(l => { if (l.length) { $('#revN').hidden = false; $('#revN').textContent = l.length + ' waiting'; } else $('#revWhat').textContent = 'Nothing waiting right now. Notices and photos from teachers appear here.'; }).catch(() => {});
+  else Promise.resolve().then(() => EV.listPending()).then(l => { if (l.length) { $('#revN').hidden = false; $('#revN').textContent = l.length + ' waiting'; } else $('#revWhat').textContent = 'Nothing waiting right now. Notices and photos from teachers appear here.'; }).catch(() => {});
   $('#addBox').hidden = !EV.can.users(me);
   $('#peopleSub').textContent = EV.can.users(me) ? 'Everyone who can log in to change the website.' : 'Everyone who can log in. Only the Super Admin can add people or change roles.';
   show('#vHome');
@@ -275,7 +275,7 @@ $('#fPw').onsubmit = async e => {
   catch (er) { $('#pErr').textContent = EV.niceError(er); }
 };
 
-start();
+start().catch(e => { console.error(e); $('#loading').textContent = 'Something went wrong while loading. Please reload the page.'; });
 </script>
 </body>
 </html>

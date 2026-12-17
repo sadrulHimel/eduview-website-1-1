@@ -234,8 +234,8 @@ textarea.in{min-height:84px;resize:vertical}
    Simple posting page — notices, gallery photos, slideshow.
    Notices and photos go straight onto the website.
    ========================================================= */
-import * as EV from '/js/ev-core.js';
-import { fmtDate } from '/js/ev-live.js';
+import * as EV from '/js/ev-core.js?v=2';
+import { fmtDate } from '/js/ev-live.js?v=2';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const REG=['.topbar-in','.brand','.hero-l','.nstrip-in','.wrap','footer.foot','.drawer-foot'];
